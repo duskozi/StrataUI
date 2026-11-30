@@ -1,10 +1,16 @@
 name: release
 
-# Push a tag such as v0.1.0 to build, test and publish every package to nuget.org.
-# Needs a repository secret NUGET_API_KEY (see docs/PUBLISHING.md).
+# Push a tag such as v0.1.1 to build, test and publish every package to nuget.org.
+# Uses nuget.org trusted publishing: no API key is stored. Needs a trusted publishing policy for
+# this repo and release.yml on nuget.org, and a repository secret NUGET_USER with the nuget.org
+# username (see docs/PUBLISHING.md).
 on:
   push:
     tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write   # lets NuGet/login exchange a GitHub token for a short-lived nuget.org key
 
 jobs:
   publish:
@@ -21,10 +27,15 @@ jobs:
       - run: dotnet build Strata.Themes.slnx -c Release
       - run: dotnet test tests/Strata.Themes.Tests -c Release --no-build
       - run: dotnet pack Strata.Themes.slnx -c Release --no-build
+      - name: Log in to nuget.org
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
       - name: Push to nuget.org
         run: >
           dotnet nuget push "artifacts/package/release/*.nupkg"
-          --api-key "${{ secrets.NUGET_API_KEY }}"
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
           --source https://api.nuget.org/v3/index.json
           --skip-duplicate
       - uses: actions/upload-artifact@v5
