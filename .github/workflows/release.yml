@@ -7,6 +7,8 @@ name: release
 on:
   push:
     tags: ['v*']
+  # Or run it by hand from the Actions tab (Run workflow) to publish the version on the chosen branch.
+  workflow_dispatch:
 
 permissions:
   contents: read
