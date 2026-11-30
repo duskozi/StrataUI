@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.TogglesPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Toggles" />
+      <TextBlock Classes="muted" Text="Check boxes, radio buttons and switches." />
+    </StackPanel>
+    <Expander Header="CHECK BOX" IsExpanded="True">
+      <StackPanel Spacing="4">
+        <CheckBox Content="Unchecked" />
+        <CheckBox Content="Checked" IsChecked="True" />
+        <CheckBox Content="Indeterminate (three-state)" IsThreeState="True" IsChecked="{x:Null}" />
+        <CheckBox Content="Disabled" IsEnabled="False" />
+        <CheckBox Content="Disabled checked" IsChecked="True" IsEnabled="False" />
+      </StackPanel>
+    </Expander>
+    <Expander Header="RADIO BUTTON" IsExpanded="True">
+      <StackPanel Spacing="4">
+        <RadioButton GroupName="Quality" Content="Low" />
+        <RadioButton GroupName="Quality" Content="Medium" IsChecked="True" />
+        <RadioButton GroupName="Quality" Content="High" />
+        <RadioButton GroupName="Quality" Content="Ultra (disabled)" IsEnabled="False" />
+      </StackPanel>
+    </Expander>
+    <Expander Header="TOGGLE SWITCH" IsExpanded="True">
+      <StackPanel Spacing="6">
+        <ToggleSwitch Content="Auto save" IsChecked="True" />
+        <ToggleSwitch Content="Live preview" />
+        <ToggleSwitch Content="With state text" OnContent="On" OffContent="Off" IsChecked="True" />
+        <ToggleSwitch Content="Disabled" IsEnabled="False" />
+      </StackPanel>
+    </Expander>
+  </StackPanel>
+</UserControl>

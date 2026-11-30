@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:n="using:Avalonia.Controls.Notifications"
+             x:Class="Strata.Gallery.Pages.NotificationsPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Notifications" />
+      <TextBlock Classes="muted" Text="Cards slide in at the bottom right. The stripe shows the type; click a card to dismiss it." />
+    </StackPanel>
+    <Expander Header="SHOW" IsExpanded="True">
+      <WrapPanel ItemSpacing="6" LineSpacing="6">
+        <Button x:Name="ShowInfo" Content="Information" />
+        <Button x:Name="ShowSuccess" Content="Success" />
+        <Button x:Name="ShowWarning" Content="Warning" />
+        <Button x:Name="ShowError" Content="Error" />
+      </WrapPanel>
+    </Expander>
+    <Expander Header="CARDS" IsExpanded="True">
+      <StackPanel Spacing="0" HorizontalAlignment="Left">
+        <StackPanel.DataTemplates>
+          <DataTemplate DataType="n:Notification">
+            <StackPanel Margin="10,8,12,8" Spacing="2">
+              <TextBlock FontWeight="SemiBold" Foreground="{DynamicResource Strata.Brush.ForegroundStrong}" Text="{Binding Title}" />
+              <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DataTemplate>
+        </StackPanel.DataTemplates>
+        <n:NotificationCard NotificationType="Information" x:Name="InfoCard" />
+        <n:NotificationCard NotificationType="Success" x:Name="SuccessCard" />
+        <n:NotificationCard NotificationType="Warning" x:Name="WarningCard" />
+        <n:NotificationCard NotificationType="Error" x:Name="ErrorCard" />
+      </StackPanel>
+    </Expander>
+  </StackPanel>
+</UserControl>

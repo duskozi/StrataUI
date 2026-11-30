@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- 4px base grid. -->
+  <x:Double x:Key="Strata.Space.XXS">2</x:Double>
+  <x:Double x:Key="Strata.Space.XS">4</x:Double>
+  <x:Double x:Key="Strata.Space.S">8</x:Double>
+  <x:Double x:Key="Strata.Space.M">12</x:Double>
+  <x:Double x:Key="Strata.Space.L">16</x:Double>
+  <x:Double x:Key="Strata.Space.XL">24</x:Double>
+  <x:Double x:Key="Strata.Space.XXL">32</x:Double>
+
+  <!-- Same scale as Thickness, for Padding/Margin. -->
+  <Thickness x:Key="Strata.Padding.XS">4</Thickness>
+  <Thickness x:Key="Strata.Padding.S">8</Thickness>
+  <Thickness x:Key="Strata.Padding.M">12</Thickness>
+  <Thickness x:Key="Strata.Padding.L">16</Thickness>
+  <Thickness x:Key="Strata.Padding.XL">24</Thickness>
+  <Thickness x:Key="Strata.Padding.Control">8,4</Thickness>
+</ResourceDictionary>

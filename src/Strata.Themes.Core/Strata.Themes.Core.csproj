@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Strata.Themes</RootNamespace>
+    <PackageId>StrataUI.Themes.Core</PackageId>
+    <Title>Strata Themes – Core tokens</Title>
+    <Description>Shared design tokens (color roles, typography, spacing, shape) and the theme contract used by every Strata theme for Avalonia. You normally reference a theme package, which brings this in.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+  </ItemGroup>
+</Project>

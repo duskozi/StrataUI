@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.ListsPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Lists &amp; trees" />
+      <TextBlock Classes="muted" Text="24px rows; selection gets an orange marker." />
+    </StackPanel>
+    <Grid ColumnDefinitions="*,16,*" Height="320">
+      <Expander Header="ASSETS" IsExpanded="True" Padding="0" VerticalAlignment="Stretch">
+        <ListBox SelectedIndex="2">
+          <ListBoxItem Content="barrel.glb" />
+          <ListBoxItem Content="crate.glb" />
+          <ListBoxItem Content="hero.glb" />
+          <ListBoxItem Content="hero_diffuse.png" />
+          <ListBoxItem Content="hero_normal.png" />
+          <ListBoxItem Content="footstep.wav" />
+          <ListBoxItem Content="ambient_loop.ogg" />
+          <ListBoxItem Content="player.js" />
+          <ListBoxItem Content="camera-orbit.js" />
+          <ListBoxItem Content="legacy.fbx (disabled)" IsEnabled="False" />
+          <ListBoxItem Content="sky.hdr" />
+          <ListBoxItem Content="terrain.png" />
+          <ListBoxItem Content="water.glsl" />
+        </ListBox>
+      </Expander>
+      <Expander Grid.Column="2" Header="SCENE" IsExpanded="True" Padding="0" VerticalAlignment="Stretch">
+        <TreeView>
+          <TreeViewItem Header="Root" IsExpanded="True">
+            <TreeViewItem Header="Camera" />
+            <TreeViewItem Header="Directional light" />
+            <TreeViewItem Header="Level" IsExpanded="True">
+              <TreeViewItem Header="Ground" />
+              <TreeViewItem Header="Walls" IsExpanded="True">
+                <TreeViewItem Header="North" />
+                <TreeViewItem Header="South" IsSelected="True" />
+              </TreeViewItem>
+              <TreeViewItem Header="Spawn points">
+                <TreeViewItem Header="A" />
+                <TreeViewItem Header="B" />
+              </TreeViewItem>
+            </TreeViewItem>
+          </TreeViewItem>
+        </TreeView>
+      </Expander>
+    </Grid>
+  </StackPanel>
+</UserControl>

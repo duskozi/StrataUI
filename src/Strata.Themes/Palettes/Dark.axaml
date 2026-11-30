@@ -1,0 +1,48 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Strata Dark: slate-teal surfaces with a single hot orange accent.
+    Surfaces step from darkest (window) to lightest (panel body):
+      Background #20292B → SurfaceRaised #293538 → SurfaceSunken #2C393C → Surface #364346
+    Controls sit on SurfaceSunken and read as inset against the panel body.
+  -->
+  <Color x:Key="Strata.Color.Background">#20292B</Color>
+  <Color x:Key="Strata.Color.Surface">#364346</Color>
+  <Color x:Key="Strata.Color.SurfaceRaised">#293538</Color>
+  <Color x:Key="Strata.Color.SurfaceSunken">#2C393C</Color>
+  <Color x:Key="Strata.Color.Border">#232E30</Color>
+  <Color x:Key="Strata.Color.BorderStrong">#5B7073</Color>
+
+  <Color x:Key="Strata.Color.Foreground">#B1B8BA</Color>
+  <Color x:Key="Strata.Color.ForegroundStrong">#FFFFFF</Color>
+  <Color x:Key="Strata.Color.ForegroundMuted">#829193</Color>
+  <Color x:Key="Strata.Color.ForegroundDisabled">#5B7073</Color>
+
+  <Color x:Key="Strata.Color.Accent">#FF6600</Color>
+  <Color x:Key="Strata.Color.AccentHover">#FF7A22</Color>
+  <Color x:Key="Strata.Color.AccentPressed">#DB5800</Color>
+  <Color x:Key="Strata.Color.AccentForeground">#FFFFFF</Color>
+  <Color x:Key="Strata.Color.Focus">#4DFF6600</Color>
+
+  <Color x:Key="Strata.Color.Success">#7DD87D</Color>
+  <Color x:Key="Strata.Color.Warning">#F2B13A</Color>
+  <Color x:Key="Strata.Color.Danger">#D34141</Color>
+  <Color x:Key="Strata.Color.Info">#4AA3DF</Color>
+
+  <!-- Hover/focus halo: a soft orange glow instead of a border colour change. -->
+  <BoxShadows x:Key="Strata.Shadow.Hover">0 0 2 1 #4DFF6600</BoxShadows>
+  <BoxShadows x:Key="Strata.Shadow.Focus">0 0 0 1 #4DFF6600</BoxShadows>
+  <BoxShadows x:Key="Strata.Shadow.Error">0 0 0 1 #D34141</BoxShadows>
+
+  <SolidColorBrush x:Key="Strata.Brush.MenuDivider" Color="#263134" />
+  <!-- Dims content behind an open overlay pane. -->
+  <SolidColorBrush x:Key="Strata.Brush.Scrim" Color="#99141A1B" />
+
+  <!-- Diagonal orange stripes for indeterminate progress. Absolute points + Repeat make a tiling pattern. -->
+  <LinearGradientBrush x:Key="Strata.Brush.ProgressStripes" StartPoint="0,0" EndPoint="8,8" SpreadMethod="Repeat">
+    <GradientStop Offset="0" Color="#FF6600" />
+    <GradientStop Offset="0.5" Color="#FF6600" />
+    <GradientStop Offset="0.5" Color="#B84A00" />
+    <GradientStop Offset="1" Color="#B84A00" />
+  </LinearGradientBrush>
+</ResourceDictionary>

@@ -1,0 +1,365 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+  <!--
+    Button: inset slate fill, darkest hairline, semibold 12px label.
+    Hover lifts the label to white and adds the orange halo; press sinks to the darkest surface.
+    Classes: accent (filled orange), small (24px), flat (no fill until hover).
+  -->
+  <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Background}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="{DynamicResource Strata.ButtonPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ButtonHeight}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Border.Transitions>
+            <Transitions>
+              <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.1" />
+            </Transitions>
+          </Border.Transitions>
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            RecognizesAccessKey="True" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Border">
+      <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="none" />
+      </Style>
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+
+    <Style Selector="^.small">
+      <Setter Property="MinHeight" Value="{DynamicResource Strata.ButtonHeightSmall}" />
+      <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Caption}" />
+    </Style>
+    <Style Selector="^.accent">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Accent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.AccentPressed}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+      <Style Selector="^:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.AccentHover}" />
+      </Style>
+      <Style Selector="^:pressed">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.AccentPressed}" />
+      </Style>
+    </Style>
+    <Style Selector="^.flat">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Style Selector="^:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+      </Style>
+      <Style Selector="^:pressed">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      </Style>
+    </Style>
+    <Style Selector="^.danger">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Danger}" />
+      <Style Selector="^:pointerover /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Error}" />
+      </Style>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type RepeatButton}"
+                BasedOn="{StaticResource {x:Type Button}}"
+                TargetType="RepeatButton" />
+
+  <!-- ToggleButton: like Button; when checked it sinks and the label turns orange (toolbar "active" state). -->
+  <ControlTheme x:Key="{x:Type ToggleButton}"
+                BasedOn="{StaticResource {x:Type Button}}"
+                TargetType="ToggleButton">
+    <Style Selector="^:checked">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Accent}" />
+    </Style>
+    <Style Selector="^:indeterminate">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+    </Style>
+  </ControlTheme>
+
+  <!--
+    DropDownButton: a Strata Button with a chevron. While its flyout is open it stays sunk
+    and the chevron turns orange. Takes the same classes as Button.
+  -->
+  <ControlTheme x:Key="{x:Type DropDownButton}"
+                BasedOn="{StaticResource {x:Type Button}}"
+                TargetType="DropDownButton">
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="8,0,6,0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Border.Transitions>
+            <Transitions>
+              <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.1" />
+            </Transitions>
+          </Border.Transitions>
+          <Grid ColumnDefinitions="*,Auto">
+            <ContentPresenter Name="PART_ContentPresenter"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              RecognizesAccessKey="True" />
+            <Path Name="PART_Chevron"
+                  Grid.Column="1"
+                  Width="8" Height="4" Margin="0,0,8,0" Stretch="Uniform"
+                  VerticalAlignment="Center"
+                  IsHitTestVisible="False"
+                  Data="{StaticResource Strata.Icon.ChevronDown}"
+                  Stroke="{TemplateBinding Foreground}"
+                  StrokeThickness="1.5" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:flyout-open">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Style Selector="^ /template/ Path#PART_Chevron">
+        <Setter Property="Stroke" Value="{DynamicResource Strata.Brush.Accent}" />
+      </Style>
+    </Style>
+    <Style Selector="^.accent:flyout-open">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.AccentPressed}" />
+      <Style Selector="^ /template/ Path#PART_Chevron">
+        <Setter Property="Stroke" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+      </Style>
+    </Style>
+  </ControlTheme>
+
+  <!--
+    One half of a SplitButton. It draws no frame of its own: the SplitButton draws the frame,
+    the halo and the divider, and each half only lifts its label on hover and sinks on press.
+  -->
+  <ControlTheme x:Key="Strata.SplitButtonPart" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            RecognizesAccessKey="True" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+    </Style>
+  </ControlTheme>
+
+  <!--
+    SplitButton (ToggleSplitButton uses this theme too): a Strata Button split by a dark hairline.
+    The left half runs the command, the right half opens the flyout. Classes: accent, small.
+    A checked ToggleSplitButton sinks and turns its label orange, like a checked ToggleButton.
+  -->
+  <ControlTheme x:Key="{x:Type SplitButton}" TargetType="SplitButton">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Background}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="{DynamicResource Strata.ButtonPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ButtonHeight}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="KeyboardNavigation.IsTabStop" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <Border.Transitions>
+            <Transitions>
+              <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.1" />
+            </Transitions>
+          </Border.Transitions>
+          <Grid ColumnDefinitions="*,Auto,Auto">
+            <Button Name="PART_PrimaryButton"
+                    Theme="{StaticResource Strata.SplitButtonPart}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    Padding="{TemplateBinding Padding}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                    Focusable="False"
+                    KeyboardNavigation.IsTabStop="False" />
+            <Border Name="PART_Divider"
+                    Grid.Column="1"
+                    Width="1"
+                    Background="{TemplateBinding BorderBrush}" />
+            <Button Name="PART_SecondaryButton"
+                    Grid.Column="2"
+                    Theme="{StaticResource Strata.SplitButtonPart}"
+                    MinWidth="{DynamicResource Strata.ControlHeight}"
+                    Padding="0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Focusable="False"
+                    KeyboardNavigation.IsTabStop="False">
+              <Path Name="PART_Chevron"
+                    Width="8" Height="4" Stretch="Uniform"
+                    Data="{StaticResource Strata.Icon.ChevronDown}"
+                    Stroke="{Binding $parent[Button].Foreground}"
+                    StrokeThickness="1.5" />
+            </Button>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#PART_Border, ^:focus-visible /template/ Border#PART_Border">
+      <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+    </Style>
+    <Style Selector="^:flyout-open">
+      <Style Selector="^ /template/ Button#PART_SecondaryButton">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      </Style>
+      <Style Selector="^ /template/ Path#PART_Chevron">
+        <Setter Property="Stroke" Value="{DynamicResource Strata.Brush.Accent}" />
+      </Style>
+    </Style>
+    <Style Selector="^:checked">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Accent}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+    </Style>
+
+    <Style Selector="^.small">
+      <Setter Property="MinHeight" Value="{DynamicResource Strata.ButtonHeightSmall}" />
+      <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Caption}" />
+    </Style>
+    <Style Selector="^.accent">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Accent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.AccentPressed}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+      <Style Selector="^ /template/ Button:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.AccentHover}" />
+        <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+      </Style>
+      <Style Selector="^ /template/ Button:pressed, ^:flyout-open /template/ Button#PART_SecondaryButton">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.AccentPressed}" />
+      </Style>
+      <Style Selector="^:flyout-open /template/ Path#PART_Chevron">
+        <Setter Property="Stroke" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+      </Style>
+    </Style>
+  </ControlTheme>
+
+  <!--
+    HyperlinkButton: orange text with no frame. Hover brightens and underlines it, press darkens it.
+    Visited links drop to the muted text colour so unvisited ones stand out.
+  -->
+  <ControlTheme x:Key="{x:Type HyperlinkButton}" TargetType="HyperlinkButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Accent}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="Padding" Value="2,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            RecognizesAccessKey="True" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.AccentHover}" />
+      <Setter Property="TextBlock.TextDecorations" Value="Underline" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.AccentPressed}" />
+    </Style>
+    <Style Selector="^:visited">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+      </Style>
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Border">
+      <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

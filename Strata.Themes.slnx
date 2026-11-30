@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Strata.Gallery/Strata.Gallery.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Strata.Themes.Core/Strata.Themes.Core.csproj" />
+    <Project Path="src/Strata.Themes/Strata.Themes.csproj" />
+    <Project Path="src/Strata.Themes.ColorPicker/Strata.Themes.ColorPicker.csproj" />
+    <Project Path="src/Strata.Themes.DataGrid/Strata.Themes.DataGrid.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Strata.Themes.Tests/Strata.Themes.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Strata.Gallery.Screenshots/Strata.Gallery.Screenshots.csproj" />
+  </Folder>
+</Solution>

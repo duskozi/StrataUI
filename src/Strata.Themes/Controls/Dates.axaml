@@ -1,0 +1,856 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
+  <!--
+    Dates and times. Calendar is a dense dark grid of 28px cells: hover lifts a cell to slate,
+    the selected day fills orange, today gets an orange outline, other months fade out.
+    The pickers look like Strata inputs (sunken, monospaced) and open dark popups that match the menus.
+  -->
+
+  <!-- Calendar header buttons: previous, title, next. Flat until hovered. -->
+  <ControlTheme x:Key="Strata.CalendarNavButton" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          CornerRadius="{DynamicResource Strata.CornerRadius.Small}"
+                          Padding="{TemplateBinding Padding}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type Calendar}" TargetType="Calendar">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+    <Setter Property="HeaderBackground" Value="{DynamicResource Strata.Brush.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Name="PART_Root" HorizontalAlignment="Center" ClipToBounds="True">
+          <CalendarItem Name="PART_CalendarItem"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        HeaderBackground="{TemplateBinding HeaderBackground}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CalendarItem}" TargetType="CalendarItem">
+    <Setter Property="DayTitleTemplate">
+      <Template x:DataType="x:String">
+        <TextBlock Text="{Binding}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="{DynamicResource Strata.FontSize.Caption}"
+                   FontWeight="SemiBold"
+                   Foreground="{DynamicResource Strata.Brush.ForegroundMuted}" />
+      </Template>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="4">
+          <Grid RowDefinitions="28,*" MinWidth="210">
+            <Grid ColumnDefinitions="28,*,28" Background="{TemplateBinding HeaderBackground}">
+              <Button Name="PART_PreviousButton" Theme="{StaticResource Strata.CalendarNavButton}">
+                <Path Width="4" Height="8" Stretch="Uniform"
+                      Data="{StaticResource Strata.Icon.ChevronLeft}"
+                      Stroke="{Binding $parent[Button].Foreground}"
+                      StrokeThickness="1.5" />
+              </Button>
+              <Button Name="PART_HeaderButton"
+                      Grid.Column="1"
+                      Theme="{StaticResource Strata.CalendarNavButton}"
+                      FontWeight="SemiBold" />
+              <Button Name="PART_NextButton" Grid.Column="2" Theme="{StaticResource Strata.CalendarNavButton}">
+                <Path Width="4" Height="8" Stretch="Uniform"
+                      Data="{StaticResource Strata.Icon.ChevronRight}"
+                      Stroke="{Binding $parent[Button].Foreground}"
+                      StrokeThickness="1.5" />
+              </Button>
+            </Grid>
+            <!-- CalendarItem fills these grids itself; the row and column definitions must stay. -->
+            <Grid Name="PART_MonthView" Grid.Row="1" IsVisible="False" Margin="0,4,0,0">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="22" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+            </Grid>
+            <Grid Name="PART_YearView" Grid.Row="1" IsVisible="False" Margin="0,4,0,0">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+            </Grid>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- A day cell in the month view. -->
+  <ControlTheme x:Key="{x:Type CalendarDayButton}" TargetType="CalendarDayButton">
+    <Setter Property="ClickMode" Value="Release" />
+    <Setter Property="MinWidth" Value="28" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Margin" Value="1" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          CornerRadius="{TemplateBinding CornerRadius}"
+                          Padding="{TemplateBinding Padding}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:inactive">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundDisabled}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Surface}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    </Style>
+    <Style Selector="^:today">
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Accent}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Accent}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Accent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Accent}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Style Selector="^:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.AccentHover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:blackout">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundDisabled}" />
+      <Setter Property="TextBlock.TextDecorations" Value="Strikethrough" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundDisabled}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- A month or year cell in the year and decade views. -->
+  <ControlTheme x:Key="{x:Type CalendarButton}" TargetType="CalendarButton">
+    <Setter Property="ClickMode" Value="Release" />
+    <Setter Property="MinWidth" Value="48" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Margin" Value="1" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          CornerRadius="{TemplateBinding CornerRadius}"
+                          Padding="{TemplateBinding Padding}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:inactive">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundDisabled}" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Surface}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Accent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Accent}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Style Selector="^:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.AccentHover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:blackout">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundDisabled}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundDisabled}" />
+    </Style>
+  </ControlTheme>
+
+  <!--
+    CalendarDatePicker: a Strata input with a calendar glyph on the right that opens the calendar.
+    The inner TextBox is made transparent so the outer frame owns the hover, focus and error states.
+  -->
+  <ControlTheme x:Key="Strata.CalendarDatePickerButton" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}">
+          <Path Width="12" Height="12" Stretch="Uniform"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Data="{StaticResource Strata.Icon.Calendar}"
+                Stroke="{TemplateBinding Foreground}"
+                StrokeThickness="1.25" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Accent}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type CalendarDatePicker}" TargetType="CalendarDatePicker">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="Padding" Value="{DynamicResource Strata.InputPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="MinWidth" Value="140" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DataValidationErrors>
+          <Border Name="PART_Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBox Name="PART_TextBox"
+                       MinHeight="0"
+                       Padding="{TemplateBinding Padding}"
+                       Background="Transparent"
+                       BorderThickness="0"
+                       Foreground="{TemplateBinding Foreground}"
+                       PlaceholderText="{TemplateBinding PlaceholderText}"
+                       PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
+                       UseFloatingPlaceholder="{TemplateBinding UseFloatingPlaceholder}"
+                       HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                       VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
+                <TextBox.Styles>
+                  <Style Selector="TextBox#PART_TextBox, TextBox#PART_TextBox:pointerover, TextBox#PART_TextBox:focus-within, TextBox#PART_TextBox:disabled">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Opacity" Value="1" />
+                  </Style>
+                  <Style Selector="TextBox#PART_TextBox /template/ Border#PART_Border">
+                    <Setter Property="BoxShadow" Value="none" />
+                  </Style>
+                </TextBox.Styles>
+              </TextBox>
+              <Button Name="PART_Button"
+                      Grid.Column="1"
+                      Theme="{StaticResource Strata.CalendarDatePickerButton}"
+                      Focusable="False" />
+              <Popup Name="PART_Popup"
+                     PlacementTarget="{TemplateBinding}"
+                     Placement="BottomEdgeAlignedLeft"
+                     IsLightDismissEnabled="True">
+                <Calendar Name="PART_Calendar"
+                          FontFamily="{DynamicResource Strata.FontFamily}"
+                          FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
+                          IsTodayHighlighted="{TemplateBinding IsTodayHighlighted}"
+                          SelectedDate="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                          DisplayDate="{TemplateBinding DisplayDate}"
+                          DisplayDateStart="{TemplateBinding DisplayDateStart}"
+                          DisplayDateEnd="{TemplateBinding DisplayDateEnd}" />
+              </Popup>
+            </Grid>
+          </Border>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:focus-within, ^:flyout-open">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Focus}" />
+      </Style>
+    </Style>
+    <Style Selector="^:error">
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Danger}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Error}" />
+      </Style>
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <!--
+    DatePicker and TimePicker share these: the host button that looks like an input with dark
+    dividers between the fields, and the popup's looping columns, highlight band and footer.
+  -->
+  <ControlTheme x:Key="Strata.PickerHostButton" TargetType="Button">
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Border">
+      <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Focus}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Strata.DateTimePickerItem" TargetType="ListBoxItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          Padding="{TemplateBinding Padding}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^.MonthItem">
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="10,0,0,0" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Strata.DateTimePickerFooterButton" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="Height" Value="{DynamicResource Strata.ButtonHeight}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Name="PART_ContentPresenter"
+                          Background="{TemplateBinding Background}"
+                          Content="{TemplateBinding Content}"
+                          HorizontalContentAlignment="Center"
+                          VerticalContentAlignment="Center" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Strata.DateTimePickerScrollButton" TargetType="RepeatButton">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Background="{TemplateBinding Background}"
+                          Content="{TemplateBinding Content}"
+                          HorizontalContentAlignment="Center"
+                          VerticalContentAlignment="Center" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="Strata.DateTimePickerUpButton" TargetType="RepeatButton"
+                BasedOn="{StaticResource Strata.DateTimePickerScrollButton}">
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Content">
+      <Template>
+        <Path Width="8" Height="4" Stretch="Uniform"
+              Data="{StaticResource Strata.Icon.ChevronUp}"
+              Stroke="{Binding $parent[RepeatButton].Foreground}"
+              StrokeThickness="1.5" />
+      </Template>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="Strata.DateTimePickerDownButton" TargetType="RepeatButton"
+                BasedOn="{StaticResource Strata.DateTimePickerScrollButton}">
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Content">
+      <Template>
+        <Path Width="8" Height="4" Stretch="Uniform"
+              Data="{StaticResource Strata.Icon.ChevronDown}"
+              Stroke="{Binding $parent[RepeatButton].Foreground}"
+              StrokeThickness="1.5" />
+      </Template>
+    </Setter>
+  </ControlTheme>
+
+  <x:Double x:Key="Strata.DateTimePickerItemHeight">28</x:Double>
+
+  <ControlTheme x:Key="{x:Type DatePicker}" TargetType="DatePicker">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="MinWidth" Value="220" />
+    <Setter Property="MaxWidth" Value="400" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DataValidationErrors>
+          <Grid Name="LayoutRoot" Margin="{TemplateBinding Padding}">
+            <Button Name="PART_FlyoutButton"
+                    Theme="{StaticResource Strata.PickerHostButton}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Foreground="{TemplateBinding Foreground}"
+                    IsEnabled="{TemplateBinding IsEnabled}"
+                    MinWidth="{TemplateBinding MinWidth}"
+                    MaxWidth="{TemplateBinding MaxWidth}"
+                    MinHeight="{TemplateBinding MinHeight}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    TemplatedControl.IsTemplateFocusTarget="True">
+              <!-- Column definitions and the text blocks' columns are set by DatePicker. -->
+              <Grid Name="PART_ButtonContentGrid" ColumnDefinitions="78*,Auto,132*,Auto,78*">
+                <TextBlock Name="PART_DayTextBlock" Text="{DynamicResource StringDatePickerDayText}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Name="PART_MonthTextBlock" Text="{DynamicResource StringDatePickerMonthText}"
+                           Margin="8,0,0,0" TextAlignment="Left" VerticalAlignment="Center" />
+                <TextBlock Name="PART_YearTextBlock" Text="{DynamicResource StringDatePickerYearText}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Rectangle Name="PART_FirstSpacer" Grid.Column="1" Width="1" HorizontalAlignment="Center"
+                           Fill="{DynamicResource Strata.Brush.Background}" />
+                <Rectangle Name="PART_SecondSpacer" Grid.Column="3" Width="1" HorizontalAlignment="Center"
+                           Fill="{DynamicResource Strata.Brush.Background}" />
+              </Grid>
+            </Button>
+            <Popup Name="PART_Popup"
+                   WindowManagerAddShadowHint="False"
+                   IsLightDismissEnabled="True"
+                   PlacementTarget="{TemplateBinding}"
+                   Placement="BottomEdgeAlignedLeft">
+              <DatePickerPresenter Name="PART_PickerPresenter"
+                                   Width="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}" />
+            </Popup>
+          </Grid>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:hasnodate /template/ Button#PART_FlyoutButton TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+    </Style>
+    <Style Selector="^:error /template/ Button#PART_FlyoutButton">
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Danger}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type DatePickerPresenter}" TargetType="DatePickerPresenter">
+    <Setter Property="MinWidth" Value="220" />
+    <Setter Property="MaxHeight" Value="260" />
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Background"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                BoxShadow="0 4 12 0 #66000000"
+                ClipToBounds="True">
+          <Grid Name="ContentRoot" RowDefinitions="*,Auto">
+            <!-- Column definitions are set by DatePickerPresenter. -->
+            <Grid Name="PART_PickerContainer">
+              <Grid.Styles>
+                <Style Selector="DateTimePickerPanel > ListBoxItem">
+                  <Setter Property="Theme" Value="{StaticResource Strata.DateTimePickerItem}" />
+                </Style>
+              </Grid.Styles>
+              <Panel Name="PART_MonthHost">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel Name="PART_MonthSelector" PanelType="Month" ShouldLoop="True"
+                                       ItemHeight="{DynamicResource Strata.DateTimePickerItemHeight}" />
+                </ScrollViewer>
+                <RepeatButton Name="PART_MonthUpButton" Theme="{StaticResource Strata.DateTimePickerUpButton}" />
+                <RepeatButton Name="PART_MonthDownButton" Theme="{StaticResource Strata.DateTimePickerDownButton}" />
+              </Panel>
+              <Panel Name="PART_DayHost">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel Name="PART_DaySelector" PanelType="Day" ShouldLoop="True"
+                                       ItemHeight="{DynamicResource Strata.DateTimePickerItemHeight}" />
+                </ScrollViewer>
+                <RepeatButton Name="PART_DayUpButton" Theme="{StaticResource Strata.DateTimePickerUpButton}" />
+                <RepeatButton Name="PART_DayDownButton" Theme="{StaticResource Strata.DateTimePickerDownButton}" />
+              </Panel>
+              <Panel Name="PART_YearHost">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel Name="PART_YearSelector" PanelType="Year" ShouldLoop="False"
+                                       ItemHeight="{DynamicResource Strata.DateTimePickerItemHeight}" />
+                </ScrollViewer>
+                <RepeatButton Name="PART_YearUpButton" Theme="{StaticResource Strata.DateTimePickerUpButton}" />
+                <RepeatButton Name="PART_YearDownButton" Theme="{StaticResource Strata.DateTimePickerDownButton}" />
+              </Panel>
+              <Rectangle Name="HighlightRect" ZIndex="-1" IsHitTestVisible="False"
+                         Grid.Column="0" Grid.ColumnSpan="5" VerticalAlignment="Center"
+                         Height="{DynamicResource Strata.DateTimePickerItemHeight}"
+                         Fill="{DynamicResource Strata.Brush.Accent}" />
+              <Rectangle Name="PART_FirstSpacer" Grid.Column="1" Width="1" HorizontalAlignment="Center"
+                         Fill="{DynamicResource Strata.Brush.Border}" />
+              <Rectangle Name="PART_SecondSpacer" Grid.Column="3" Width="1" HorizontalAlignment="Center"
+                         Fill="{DynamicResource Strata.Brush.Border}" />
+            </Grid>
+            <Grid Name="AcceptDismissGrid" Grid.Row="1" ColumnDefinitions="*,*">
+              <Rectangle Grid.ColumnSpan="2" Height="1" VerticalAlignment="Top"
+                         Fill="{DynamicResource Strata.Brush.MenuDivider}" />
+              <Button Name="PART_AcceptButton" Theme="{StaticResource Strata.DateTimePickerFooterButton}">
+                <Path Width="12" Height="9" Stretch="Uniform"
+                      Data="{StaticResource Strata.Icon.Check}"
+                      Stroke="{DynamicResource Strata.Brush.Accent}"
+                      StrokeThickness="1.75" />
+              </Button>
+              <Button Name="PART_DismissButton" Grid.Column="1" Theme="{StaticResource Strata.DateTimePickerFooterButton}">
+                <Path Width="9" Height="9" Stretch="Uniform"
+                      Data="{StaticResource Strata.Icon.Close}"
+                      Stroke="{Binding $parent[Button].Foreground}"
+                      StrokeThickness="1.5" />
+              </Button>
+            </Grid>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^ /template/ Panel:pointerover > RepeatButton">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TimePicker}" TargetType="TimePicker">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="MinWidth" Value="140" />
+    <Setter Property="MaxWidth" Value="320" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DataValidationErrors>
+          <Grid Name="LayoutRoot" Margin="{TemplateBinding Padding}">
+            <Button Name="PART_FlyoutButton"
+                    Theme="{StaticResource Strata.PickerHostButton}"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Foreground="{TemplateBinding Foreground}"
+                    IsEnabled="{TemplateBinding IsEnabled}"
+                    MinWidth="{TemplateBinding MinWidth}"
+                    MaxWidth="{TemplateBinding MaxWidth}"
+                    MinHeight="{TemplateBinding MinHeight}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    TemplatedControl.IsTemplateFocusTarget="True">
+              <!-- Column definitions are set by TimePicker. -->
+              <Grid Name="PART_FlyoutButtonContentGrid">
+                <Border Name="PART_FirstPickerHost" Grid.Column="0">
+                  <TextBlock Name="PART_HourTextBlock" Text="{DynamicResource StringTimePickerHourText}"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <Rectangle Name="PART_FirstColumnDivider" Grid.Column="1" Width="1" HorizontalAlignment="Center"
+                           Fill="{DynamicResource Strata.Brush.Background}" />
+                <Border Name="PART_SecondPickerHost" Grid.Column="2">
+                  <TextBlock Name="PART_MinuteTextBlock" Text="{DynamicResource StringTimePickerMinuteText}"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <Rectangle Name="PART_SecondColumnDivider" Grid.Column="3" Width="1" HorizontalAlignment="Center"
+                           Fill="{DynamicResource Strata.Brush.Background}" />
+                <Border Name="PART_ThirdPickerHost" Grid.Column="4">
+                  <TextBlock Name="PART_SecondTextBlock" Text="{DynamicResource StringTimePickerSecondText}"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <Rectangle Name="PART_ThirdColumnDivider" Grid.Column="5" Width="1" HorizontalAlignment="Center"
+                           Fill="{DynamicResource Strata.Brush.Background}" />
+                <Border Name="PART_FourthPickerHost" Grid.Column="6">
+                  <TextBlock Name="PART_PeriodTextBlock"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+              </Grid>
+            </Button>
+            <Popup Name="PART_Popup"
+                   WindowManagerAddShadowHint="False"
+                   IsLightDismissEnabled="True"
+                   PlacementTarget="{TemplateBinding}"
+                   Placement="BottomEdgeAlignedLeft">
+              <TimePickerPresenter Name="PART_PickerPresenter"
+                                   Width="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}" />
+            </Popup>
+          </Grid>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:hasnotime /template/ Button#PART_FlyoutButton TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+    </Style>
+    <Style Selector="^:error /template/ Button#PART_FlyoutButton">
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Danger}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TimePickerPresenter}" TargetType="TimePickerPresenter">
+    <Setter Property="MinWidth" Value="140" />
+    <Setter Property="MaxHeight" Value="260" />
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Background"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                BoxShadow="0 4 12 0 #66000000"
+                ClipToBounds="True">
+          <Grid Name="ContentPanel" RowDefinitions="*,Auto">
+            <!-- Column definitions are set by TimePickerPresenter. -->
+            <Grid Name="PART_PickerContainer">
+              <Grid.Styles>
+                <Style Selector="DateTimePickerPanel > ListBoxItem">
+                  <Setter Property="Theme" Value="{StaticResource Strata.DateTimePickerItem}" />
+                </Style>
+              </Grid.Styles>
+              <Panel Name="PART_HourHost" Grid.Column="0">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel Name="PART_HourSelector" PanelType="Hour" ShouldLoop="True"
+                                       ItemHeight="{DynamicResource Strata.DateTimePickerItemHeight}" />
+                </ScrollViewer>
+                <RepeatButton Name="PART_HourUpButton" Theme="{StaticResource Strata.DateTimePickerUpButton}" />
+                <RepeatButton Name="PART_HourDownButton" Theme="{StaticResource Strata.DateTimePickerDownButton}" />
+              </Panel>
+              <Panel Name="PART_MinuteHost" Grid.Column="2">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel Name="PART_MinuteSelector" PanelType="Minute" ShouldLoop="True"
+                                       ItemHeight="{DynamicResource Strata.DateTimePickerItemHeight}" />
+                </ScrollViewer>
+                <RepeatButton Name="PART_MinuteUpButton" Theme="{StaticResource Strata.DateTimePickerUpButton}" />
+                <RepeatButton Name="PART_MinuteDownButton" Theme="{StaticResource Strata.DateTimePickerDownButton}" />
+              </Panel>
+              <Panel Name="PART_SecondHost" Grid.Column="4">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel Name="PART_SecondSelector" PanelType="Second" ShouldLoop="True"
+                                       ItemHeight="{DynamicResource Strata.DateTimePickerItemHeight}" />
+                </ScrollViewer>
+                <RepeatButton Name="PART_SecondUpButton" Theme="{StaticResource Strata.DateTimePickerUpButton}" />
+                <RepeatButton Name="PART_SecondDownButton" Theme="{StaticResource Strata.DateTimePickerDownButton}" />
+              </Panel>
+              <Panel Name="PART_PeriodHost" Grid.Column="6">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                  <DateTimePickerPanel Name="PART_PeriodSelector" PanelType="TimePeriod" ShouldLoop="False"
+                                       ItemHeight="{DynamicResource Strata.DateTimePickerItemHeight}" />
+                </ScrollViewer>
+                <RepeatButton Name="PART_PeriodUpButton" Theme="{StaticResource Strata.DateTimePickerUpButton}" />
+                <RepeatButton Name="PART_PeriodDownButton" Theme="{StaticResource Strata.DateTimePickerDownButton}" />
+              </Panel>
+              <Rectangle Name="HighlightRect" ZIndex="-1" IsHitTestVisible="False"
+                         Grid.Column="0" Grid.ColumnSpan="7" VerticalAlignment="Center"
+                         Height="{DynamicResource Strata.DateTimePickerItemHeight}"
+                         Fill="{DynamicResource Strata.Brush.Accent}" />
+              <Rectangle Name="PART_FirstSpacer" Grid.Column="1" Width="1" HorizontalAlignment="Center"
+                         Fill="{DynamicResource Strata.Brush.Border}" />
+              <Rectangle Name="PART_SecondSpacer" Grid.Column="3" Width="1" HorizontalAlignment="Center"
+                         Fill="{DynamicResource Strata.Brush.Border}" />
+              <Rectangle Name="PART_ThirdSpacer" Grid.Column="5" Width="1" HorizontalAlignment="Center"
+                         Fill="{DynamicResource Strata.Brush.Border}" />
+            </Grid>
+            <Grid Name="AcceptDismissGrid" Grid.Row="1" ColumnDefinitions="*,*">
+              <Rectangle Grid.ColumnSpan="2" Height="1" VerticalAlignment="Top"
+                         Fill="{DynamicResource Strata.Brush.MenuDivider}" />
+              <Button Name="PART_AcceptButton" Theme="{StaticResource Strata.DateTimePickerFooterButton}">
+                <Path Width="12" Height="9" Stretch="Uniform"
+                      Data="{StaticResource Strata.Icon.Check}"
+                      Stroke="{DynamicResource Strata.Brush.Accent}"
+                      StrokeThickness="1.75" />
+              </Button>
+              <Button Name="PART_DismissButton" Grid.Column="1" Theme="{StaticResource Strata.DateTimePickerFooterButton}">
+                <Path Width="9" Height="9" Stretch="Uniform"
+                      Data="{StaticResource Strata.Icon.Close}"
+                      Stroke="{Binding $parent[Button].Foreground}"
+                      StrokeThickness="1.5" />
+              </Button>
+            </Grid>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^ /template/ Panel:pointerover > RepeatButton">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

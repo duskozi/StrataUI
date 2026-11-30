@@ -1,0 +1,51 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:strata="using:Strata.Themes"
+        x:Class="Strata.Themes.StrataTheme">
+  <!--
+    Strata styles the common controls itself (see Controls/). Everything else (window chrome,
+    carousels, pull-to-refresh, ...) falls back to Fluent, recoloured below to sit in the same palette.
+    Strata's own resources are looked up before the Fluent child's, so Strata's control themes win.
+  -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <strata:StrataTokens />
+        <ResourceInclude Source="avares://Strata.Themes/Tokens/Overrides.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Buttons.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Toggles.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/TextInput.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/ComboBox.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Range.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/ScrollViewer.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Lists.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Containers.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Menus.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Dates.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Notifications.axaml" />
+        <ResourceInclude Source="avares://Strata.Themes/Controls/Commands.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceInclude x:Key="Dark" Source="avares://Strata.Themes/Palettes/Dark.axaml" />
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <FluentTheme DensityStyle="Compact">
+    <FluentTheme.Palettes>
+      <ColorPaletteResources x:Key="Dark"
+                             Accent="#FF6600"
+                             RegionColor="#20292B"
+                             AltHigh="#20292B" AltMediumHigh="#293538" AltMedium="#2C393C" AltLow="#364346" AltMediumLow="#2C393C"
+                             BaseHigh="#FFFFFF" BaseMediumHigh="#B1B8BA" BaseMedium="#829193" BaseMediumLow="#5B7073" BaseLow="#364346"
+                             ChromeAltLow="#B1B8BA" ChromeBlackHigh="#000000" ChromeBlackLow="#B1B8BA" ChromeBlackMedium="#20292B" ChromeBlackMediumLow="#293538"
+                             ChromeDisabledHigh="#364346" ChromeDisabledLow="#5B7073"
+                             ChromeGray="#829193" ChromeHigh="#5B7073" ChromeLow="#20292B" ChromeMedium="#293538" ChromeMediumLow="#2C393C" ChromeWhite="#FFFFFF"
+                             ErrorText="#D34141"
+                             ListLow="#2C393C" ListMedium="#20292B" />
+    </FluentTheme.Palettes>
+  </FluentTheme>
+
+  <StyleInclude Source="avares://Strata.Themes/Styles/Global.axaml" />
+</Styles>

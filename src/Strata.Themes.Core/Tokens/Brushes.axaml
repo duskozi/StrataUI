@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    One brush per color role. Colors come from the active theme (per variant),
+    so these stay in sync when the theme or variant changes at runtime.
+  -->
+  <SolidColorBrush x:Key="Strata.Brush.Background" Color="{DynamicResource Strata.Color.Background}" />
+  <SolidColorBrush x:Key="Strata.Brush.Surface" Color="{DynamicResource Strata.Color.Surface}" />
+  <SolidColorBrush x:Key="Strata.Brush.SurfaceRaised" Color="{DynamicResource Strata.Color.SurfaceRaised}" />
+  <SolidColorBrush x:Key="Strata.Brush.SurfaceSunken" Color="{DynamicResource Strata.Color.SurfaceSunken}" />
+  <SolidColorBrush x:Key="Strata.Brush.Border" Color="{DynamicResource Strata.Color.Border}" />
+  <SolidColorBrush x:Key="Strata.Brush.BorderStrong" Color="{DynamicResource Strata.Color.BorderStrong}" />
+  <SolidColorBrush x:Key="Strata.Brush.Foreground" Color="{DynamicResource Strata.Color.Foreground}" />
+  <SolidColorBrush x:Key="Strata.Brush.ForegroundStrong" Color="{DynamicResource Strata.Color.ForegroundStrong}" />
+  <SolidColorBrush x:Key="Strata.Brush.ForegroundMuted" Color="{DynamicResource Strata.Color.ForegroundMuted}" />
+  <SolidColorBrush x:Key="Strata.Brush.ForegroundDisabled" Color="{DynamicResource Strata.Color.ForegroundDisabled}" />
+  <SolidColorBrush x:Key="Strata.Brush.Accent" Color="{DynamicResource Strata.Color.Accent}" />
+  <SolidColorBrush x:Key="Strata.Brush.AccentHover" Color="{DynamicResource Strata.Color.AccentHover}" />
+  <SolidColorBrush x:Key="Strata.Brush.AccentPressed" Color="{DynamicResource Strata.Color.AccentPressed}" />
+  <SolidColorBrush x:Key="Strata.Brush.AccentForeground" Color="{DynamicResource Strata.Color.AccentForeground}" />
+  <SolidColorBrush x:Key="Strata.Brush.Focus" Color="{DynamicResource Strata.Color.Focus}" />
+  <SolidColorBrush x:Key="Strata.Brush.Success" Color="{DynamicResource Strata.Color.Success}" />
+  <SolidColorBrush x:Key="Strata.Brush.Warning" Color="{DynamicResource Strata.Color.Warning}" />
+  <SolidColorBrush x:Key="Strata.Brush.Danger" Color="{DynamicResource Strata.Color.Danger}" />
+  <SolidColorBrush x:Key="Strata.Brush.Info" Color="{DynamicResource Strata.Color.Info}" />
+</ResourceDictionary>

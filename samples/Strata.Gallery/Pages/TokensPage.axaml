@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.TokensPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Colors &amp; type" />
+      <TextBlock Classes="muted" Text="The Strata color roles as this theme defines them, and its type scale." />
+    </StackPanel>
+    <Border Classes="panel" Padding="16">
+      <WrapPanel x:Name="Swatches" />
+    </Border>
+    <Border Classes="panel" Padding="16">
+      <StackPanel Spacing="10">
+        <TextBlock FontSize="{DynamicResource Strata.FontSize.Display}" FontWeight="SemiBold" Foreground="{DynamicResource Strata.Brush.ForegroundStrong}" Text="Display" />
+        <TextBlock Classes="title" Text="Title" />
+        <TextBlock Classes="subtitle" Text="Subtitle" />
+        <TextBlock Text="Body text. The quick brown fox jumps over the lazy dog." />
+        <TextBlock Classes="muted" Text="Muted text for secondary information." />
+        <TextBlock Classes="caption" Text="CAPTION" />
+        <TextBlock Classes="mono" Text="mono: 0123456789 entity.position.x = 12.500" />
+        <TextBlock Classes="error" Text="Error text" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

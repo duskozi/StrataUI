@@ -1,0 +1,138 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.InspectorPage">
+  <!-- A typical editor layout: hierarchy on the left, property panels on the right. -->
+  <UserControl.Styles>
+    <Style Selector="Grid.row">
+      <Setter Property="Margin" Value="0,2" />
+    </Style>
+    <Style Selector="Grid.row > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Spacing="16">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Inspector" />
+      <TextBlock Classes="muted" Text="Strata in its natural habitat: dense property panels for an editor or tool." />
+    </StackPanel>
+    <Grid ColumnDefinitions="260,16,*" MinHeight="560">
+      <Expander Header="HIERARCHY" IsExpanded="True" VerticalAlignment="Stretch" Padding="0">
+        <TreeView>
+          <TreeViewItem Header="Root" IsExpanded="True">
+            <TreeViewItem Header="Camera" />
+            <TreeViewItem Header="Light" />
+            <TreeViewItem Header="World" IsExpanded="True">
+              <TreeViewItem Header="Terrain" />
+              <TreeViewItem Header="Player" IsSelected="True" IsExpanded="True">
+                <TreeViewItem Header="Model" />
+                <TreeViewItem Header="Collider" />
+              </TreeViewItem>
+              <TreeViewItem Header="Props">
+                <TreeViewItem Header="Crate" />
+                <TreeViewItem Header="Barrel" />
+              </TreeViewItem>
+            </TreeViewItem>
+            <TreeViewItem Header="UI" />
+          </TreeViewItem>
+        </TreeView>
+      </Expander>
+
+      <StackPanel Grid.Column="2" Spacing="2">
+        <Expander Header="ENTITY" IsExpanded="True">
+          <StackPanel>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Enabled" />
+              <CheckBox Grid.Column="1" IsChecked="True" />
+            </Grid>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Name" />
+              <TextBox Grid.Column="1" Text="Player" />
+            </Grid>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Tags" />
+              <TextBox Grid.Column="1" PlaceholderText="Add a tag" />
+            </Grid>
+          </StackPanel>
+        </Expander>
+
+        <Expander Header="TRANSFORM" IsExpanded="True">
+          <StackPanel>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Position" />
+              <UniformGrid Grid.Column="1" Columns="3">
+                <NumericUpDown Value="12.5" Increment="0.1" FormatString="0.###" Margin="0,0,4,0" />
+                <NumericUpDown Value="0" Increment="0.1" FormatString="0.###" Margin="2,0" />
+                <NumericUpDown Value="-3.25" Increment="0.1" FormatString="0.###" Margin="4,0,0,0" />
+              </UniformGrid>
+            </Grid>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Rotation" />
+              <UniformGrid Grid.Column="1" Columns="3">
+                <NumericUpDown Value="0" FormatString="0.#" Margin="0,0,4,0" />
+                <NumericUpDown Value="90" FormatString="0.#" Margin="2,0" />
+                <NumericUpDown Value="0" FormatString="0.#" Margin="4,0,0,0" />
+              </UniformGrid>
+            </Grid>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Scale" />
+              <UniformGrid Grid.Column="1" Columns="3">
+                <NumericUpDown Value="1" Increment="0.1" FormatString="0.###" Margin="0,0,4,0" />
+                <NumericUpDown Value="1" Increment="0.1" FormatString="0.###" Margin="2,0" />
+                <NumericUpDown Value="1" Increment="0.1" FormatString="0.###" Margin="4,0,0,0" />
+              </UniformGrid>
+            </Grid>
+          </StackPanel>
+        </Expander>
+
+        <Expander Header="RENDER" IsExpanded="True">
+          <StackPanel>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Type" />
+              <ComboBox Grid.Column="1" SelectedIndex="1" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Box" />
+                <ComboBoxItem Content="Asset" />
+                <ComboBoxItem Content="Sphere" />
+                <ComboBoxItem Content="Plane" />
+              </ComboBox>
+            </Grid>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Opacity" />
+              <Grid Grid.Column="1" ColumnDefinitions="*,64">
+                <Slider x:Name="OpacitySlider" Minimum="0" Maximum="1" Value="0.8" />
+                <NumericUpDown Grid.Column="1" Minimum="0" Maximum="1" Increment="0.05" FormatString="0.00"
+                               ShowButtonSpinner="False"
+                               Value="{Binding #OpacitySlider.Value}" />
+              </Grid>
+            </Grid>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Cast shadows" />
+              <ToggleSwitch Grid.Column="1" IsChecked="True" />
+            </Grid>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Receive shadows" />
+              <ToggleSwitch Grid.Column="1" />
+            </Grid>
+            <Grid Classes="row" ColumnDefinitions="112,*">
+              <TextBlock Text="Layers" />
+              <WrapPanel Grid.Column="1">
+                <CheckBox Content="World" IsChecked="True" Margin="0,0,12,0" />
+                <CheckBox Content="Depth" IsChecked="True" Margin="0,0,12,0" />
+                <CheckBox Content="UI" Margin="0,0,12,0" />
+              </WrapPanel>
+            </Grid>
+          </StackPanel>
+        </Expander>
+
+        <Expander Header="SCRIPTS" IsExpanded="False">
+          <TextBlock Classes="muted" Text="No scripts attached." />
+        </Expander>
+
+        <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,8,0,0">
+          <Button Classes="accent" Content="Apply" />
+          <Button Content="Revert" />
+          <Button Classes="danger" Content="Delete entity" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</UserControl>

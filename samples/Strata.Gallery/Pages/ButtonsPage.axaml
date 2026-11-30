@@ -1,0 +1,120 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.ButtonsPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Buttons" />
+      <TextBlock Classes="muted" Text="Hover for the halo, press to sink. Classes: accent, small, flat, danger." />
+    </StackPanel>
+    <Expander Header="BUTTON" IsExpanded="True">
+      <StackPanel Spacing="12">
+        <WrapPanel ItemSpacing="6" LineSpacing="6">
+          <Button Content="Default" />
+          <Button Classes="accent" Content="Accent" />
+          <Button Classes="flat" Content="Flat" />
+          <Button Classes="danger" Content="Danger" />
+          <Button Content="Disabled" IsEnabled="False" />
+          <Button Classes="accent" Content="Accent disabled" IsEnabled="False" />
+        </WrapPanel>
+        <WrapPanel ItemSpacing="6" LineSpacing="6">
+          <Button Classes="small" Content="Small" />
+          <Button Classes="small accent" Content="Small accent" />
+          <Button Classes="small flat" Content="Small flat" />
+          <RepeatButton Content="Repeat (hold)" x:Name="Repeat" />
+          <TextBlock x:Name="RepeatCount" Classes="mono muted" VerticalAlignment="Center" Text="0" />
+        </WrapPanel>
+      </StackPanel>
+    </Expander>
+    <Expander Header="TOGGLE BUTTON" IsExpanded="True">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="muted" Text="A toolbar: checked tools turn orange." />
+        <StackPanel Orientation="Horizontal" Spacing="2">
+          <ToggleButton Content="Select" IsChecked="True" />
+          <ToggleButton Content="Move" />
+          <ToggleButton Content="Rotate" />
+          <ToggleButton Content="Scale" />
+          <Border Width="12" />
+          <ToggleButton Content="Snap" IsChecked="True" Classes="small" />
+          <ToggleButton Content="Grid" Classes="small" />
+        </StackPanel>
+      </StackPanel>
+    </Expander>
+    <Expander Header="SPLIT &amp; DROP-DOWN BUTTONS" IsExpanded="True">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="muted" Text="The left half of a split button runs the action, the chevron opens the flyout." />
+        <WrapPanel ItemSpacing="6" LineSpacing="6">
+          <SplitButton Content="Build">
+            <SplitButton.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                <MenuItem Header="Build" InputGesture="Ctrl+B" />
+                <MenuItem Header="Build and run" InputGesture="F5" />
+                <MenuItem Header="Clean" />
+              </MenuFlyout>
+            </SplitButton.Flyout>
+          </SplitButton>
+          <SplitButton Classes="accent" Content="Publish">
+            <SplitButton.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                <MenuItem Header="Publish to staging" />
+                <MenuItem Header="Publish to production" />
+              </MenuFlyout>
+            </SplitButton.Flyout>
+          </SplitButton>
+          <ToggleSplitButton Content="Snap" IsChecked="True">
+            <ToggleSplitButton.Flyout>
+              <Flyout Placement="BottomEdgeAlignedLeft">
+                <StackPanel Spacing="6" Width="180">
+                  <TextBlock Classes="caption" Text="SNAP INCREMENT" />
+                  <NumericUpDown Value="0.25" Increment="0.05" FormatString="0.00" />
+                  <CheckBox Content="Snap rotation" IsChecked="True" />
+                </StackPanel>
+              </Flyout>
+            </ToggleSplitButton.Flyout>
+          </ToggleSplitButton>
+          <SplitButton Classes="small" Content="Small" />
+          <SplitButton Content="Disabled" IsEnabled="False" />
+        </WrapPanel>
+        <WrapPanel ItemSpacing="6" LineSpacing="6">
+          <DropDownButton Content="Add component">
+            <DropDownButton.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                <MenuItem Header="Camera" />
+                <MenuItem Header="Light" />
+                <MenuItem Header="Rigid body" />
+                <MenuItem Header="Script" />
+              </MenuFlyout>
+            </DropDownButton.Flyout>
+          </DropDownButton>
+          <DropDownButton Classes="accent" Content="New">
+            <DropDownButton.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                <MenuItem Header="Entity" />
+                <MenuItem Header="Folder" />
+              </MenuFlyout>
+            </DropDownButton.Flyout>
+          </DropDownButton>
+          <DropDownButton Classes="small" Content="Small" />
+          <DropDownButton Content="Disabled" IsEnabled="False" />
+          <Button Content="Flyout">
+            <Button.Flyout>
+              <Flyout Placement="BottomEdgeAlignedLeft">
+                <StackPanel Spacing="6" Width="200">
+                  <TextBlock Classes="caption" Text="RENAME" />
+                  <TextBox Text="Camera" />
+                  <Button Classes="accent small" Content="Apply" HorizontalAlignment="Right" />
+                </StackPanel>
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+        </WrapPanel>
+      </StackPanel>
+    </Expander>
+    <Expander Header="HYPERLINK BUTTON" IsExpanded="True">
+      <WrapPanel ItemSpacing="12" LineSpacing="6">
+        <HyperlinkButton Content="Open documentation" />
+        <HyperlinkButton Content="Visited link" IsVisited="True" />
+        <HyperlinkButton Content="Disabled link" IsEnabled="False" />
+      </WrapPanel>
+    </Expander>
+  </StackPanel>
+</UserControl>

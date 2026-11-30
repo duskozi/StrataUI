@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Strata is a dense tool theme: small type, 24px controls, 2px corners. -->
+  <x:Double x:Key="Strata.FontSize.Caption">10</x:Double>
+  <x:Double x:Key="Strata.FontSize.Body">12</x:Double>
+  <x:Double x:Key="Strata.FontSize.Subtitle">14</x:Double>
+  <x:Double x:Key="Strata.FontSize.Title">18</x:Double>
+  <x:Double x:Key="Strata.FontSize.Display">24</x:Double>
+
+  <CornerRadius x:Key="Strata.CornerRadius.Small">2</CornerRadius>
+  <CornerRadius x:Key="Strata.CornerRadius.Medium">2</CornerRadius>
+  <CornerRadius x:Key="Strata.CornerRadius.Large">4</CornerRadius>
+
+  <!-- Strata-specific tokens. Override any of these in your app resources. -->
+  <x:Double x:Key="Strata.ControlHeight">24</x:Double>
+  <x:Double x:Key="Strata.ButtonHeight">28</x:Double>
+  <x:Double x:Key="Strata.ButtonHeightSmall">24</x:Double>
+  <x:Double x:Key="Strata.PanelHeaderHeight">32</x:Double>
+  <x:Double x:Key="Strata.ScrollBarThickness">8</x:Double>
+  <x:Double x:Key="Strata.SplitterThickness">4</x:Double>
+  <x:Double x:Key="Strata.DisabledOpacity">0.4</x:Double>
+  <x:Double x:Key="Strata.ReadOnlyOpacity">0.7</x:Double>
+  <Thickness x:Key="Strata.InputPadding">6,0</Thickness>
+  <Thickness x:Key="Strata.ButtonPadding">8,0</Thickness>
+  <!-- Inputs use a monospaced face, which keeps numbers and identifiers aligned. -->
+  <FontFamily x:Key="Strata.InputFontFamily">Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, $Default</FontFamily>
+
+  <StreamGeometry x:Key="Strata.Icon.Check">M1.5,6.5 L5,10 L12.5,2.5</StreamGeometry>
+  <StreamGeometry x:Key="Strata.Icon.ChevronDown">M0,0 L4,4 L8,0</StreamGeometry>
+  <StreamGeometry x:Key="Strata.Icon.ChevronRight">M0,0 L4,4 L0,8</StreamGeometry>
+  <StreamGeometry x:Key="Strata.Icon.ChevronUp">M0,4 L4,0 L8,4</StreamGeometry>
+  <StreamGeometry x:Key="Strata.Icon.ChevronLeft">M4,0 L0,4 L4,8</StreamGeometry>
+  <StreamGeometry x:Key="Strata.Icon.Close">M0,0 L8,8 M8,0 L0,8</StreamGeometry>
+  <StreamGeometry x:Key="Strata.Icon.Calendar">M0.5,2 L11.5,2 L11.5,11.5 L0.5,11.5 Z M0.5,5 L11.5,5 M3.5,0 L3.5,3 M8.5,0 L8.5,3</StreamGeometry>
+</ResourceDictionary>

@@ -1,0 +1,414 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System"
+                    x:ClassModifier="internal">
+  <!--
+    Text inputs: 24px, inset slate fill, monospaced text. Hover brightens the text and adds the halo;
+    focus sinks the field to the darkest surface with a crisp 1px orange ring.
+  -->
+  <MenuFlyout x:Key="Strata.TextBoxContextFlyout" Placement="Bottom">
+    <MenuItem Header="Cut" Command="{Binding $parent[TextBox].Cut}"
+              IsEnabled="{Binding $parent[TextBox].CanCut}" InputGesture="{x:Static TextBox.CutGesture}" />
+    <MenuItem Header="Copy" Command="{Binding $parent[TextBox].Copy}"
+              IsEnabled="{Binding $parent[TextBox].CanCopy}" InputGesture="{x:Static TextBox.CopyGesture}" />
+    <MenuItem Header="Paste" Command="{Binding $parent[TextBox].Paste}"
+              IsEnabled="{Binding $parent[TextBox].CanPaste}" InputGesture="{x:Static TextBox.PasteGesture}" />
+  </MenuFlyout>
+
+  <ControlTheme x:Key="Strata.TextBoxClearButton" TargetType="Button">
+    <Setter Property="Cursor" Value="Arrow" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent" Width="20">
+          <Path Name="PART_Glyph"
+                Width="7" Height="7" Stretch="Uniform"
+                Data="{StaticResource Strata.Icon.Close}"
+                Stroke="{DynamicResource Strata.Brush.ForegroundMuted}"
+                StrokeThickness="1.5" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Path#PART_Glyph">
+      <Setter Property="Stroke" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource Strata.Brush.Accent}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource Strata.Brush.AccentForeground}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="Padding" Value="{DynamicResource Strata.InputPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ContextFlyout" Value="{StaticResource Strata.TextBoxContextFlyout}" />
+    <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DataValidationErrors>
+          <Border Name="PART_Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <ContentPresenter Grid.Column="0" Content="{TemplateBinding InnerLeftContent}" />
+              <ScrollViewer Name="PART_ScrollViewer"
+                            Grid.Column="1"
+                            Margin="{TemplateBinding Padding}"
+                            AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                            BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}"
+                            HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                            IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                            VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                <Panel>
+                  <TextBlock Name="PART_Placeholder"
+                             Foreground="{TemplateBinding PlaceholderForeground}"
+                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                             Text="{TemplateBinding PlaceholderText}"
+                             TextAlignment="{TemplateBinding TextAlignment}"
+                             TextWrapping="{TemplateBinding TextWrapping}"
+                             IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                  <TextPresenter Name="PART_TextPresenter"
+                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                 CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                                 CaretBrush="{TemplateBinding CaretBrush}"
+                                 CaretIndex="{TemplateBinding CaretIndex}"
+                                 LineHeight="{TemplateBinding LineHeight}"
+                                 PasswordChar="{TemplateBinding PasswordChar}"
+                                 RevealPassword="{TemplateBinding RevealPassword}"
+                                 SelectionBrush="{TemplateBinding SelectionBrush}"
+                                 SelectionStart="{TemplateBinding SelectionStart}"
+                                 SelectionEnd="{TemplateBinding SelectionEnd}"
+                                 SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                 Text="{TemplateBinding Text, Mode=TwoWay}"
+                                 TextAlignment="{TemplateBinding TextAlignment}"
+                                 TextWrapping="{TemplateBinding TextWrapping}" />
+                </Panel>
+                <ScrollViewer.Styles>
+                  <Style Selector="ScrollContentPresenter#PART_ContentPresenter">
+                    <Setter Property="Cursor" Value="IBeam" />
+                  </Style>
+                </ScrollViewer.Styles>
+              </ScrollViewer>
+              <ContentPresenter Grid.Column="2" Content="{TemplateBinding InnerRightContent}" />
+            </Grid>
+          </Border>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:focus-within">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Focus}" />
+      </Style>
+    </Style>
+    <Style Selector="^:error">
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Danger}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Error}" />
+      </Style>
+    </Style>
+    <Style Selector="^[IsReadOnly=True]">
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Opacity" Value="{DynamicResource Strata.ReadOnlyOpacity}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+    </Style>
+    <Style Selector="^[AcceptsReturn=True]">
+      <Setter Property="VerticalContentAlignment" Value="Top" />
+      <Setter Property="Padding" Value="6,4" />
+    </Style>
+    <Style Selector="^.clearButton[AcceptsReturn=False][IsReadOnly=False]:focus:not(TextBox:empty)">
+      <Setter Property="InnerRightContent">
+        <Template>
+          <Button Command="{Binding $parent[TextBox].Clear}"
+                  Theme="{StaticResource Strata.TextBoxClearButton}" />
+        </Template>
+      </Setter>
+    </Style>
+  </ControlTheme>
+
+  <!-- Validation: the control shows a red ring (see :error styles); the message sits underneath in small red text. -->
+  <ControlTheme x:Key="{x:Type DataValidationErrors}" TargetType="DataValidationErrors">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DockPanel LastChildFill="True">
+          <ContentControl x:DataType="DataValidationErrors"
+                          DockPanel.Dock="Bottom"
+                          Content="{Binding (DataValidationErrors.Errors)}"
+                          ContentTemplate="{TemplateBinding ErrorTemplate}"
+                          DataContext="{TemplateBinding Owner}"
+                          IsVisible="{Binding (DataValidationErrors.HasErrors)}" />
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="ErrorTemplate">
+      <DataTemplate>
+        <ItemsControl ItemsSource="{Binding}" Margin="0,3,0,0">
+          <ItemsControl.DataTemplates>
+            <DataTemplate DataType="sys:Exception">
+              <TextBlock Text="{Binding Message}" Classes="error" FontSize="{DynamicResource Strata.FontSize.Caption}" TextWrapping="Wrap" />
+            </DataTemplate>
+            <DataTemplate DataType="sys:Object">
+              <TextBlock Text="{Binding}" Classes="error" FontSize="{DynamicResource Strata.FontSize.Caption}" TextWrapping="Wrap" />
+            </DataTemplate>
+          </ItemsControl.DataTemplates>
+        </ItemsControl>
+      </DataTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- Spinner buttons: two slim chevron buttons on the right edge. -->
+  <ControlTheme x:Key="Strata.SpinnerRepeatButton" TargetType="RepeatButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundDisabled}" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}">
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Accent}" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ButtonSpinner}" TargetType="ButtonSpinner">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DataValidationErrors>
+          <Border Name="PART_Border"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <DockPanel>
+              <UniformGrid Name="PART_SpinnerPanel"
+                           DockPanel.Dock="Right"
+                           Rows="2"
+                           IsVisible="{TemplateBinding ShowButtonSpinner}">
+                <RepeatButton Name="PART_IncreaseButton"
+                              IsTabStop="{TemplateBinding IsTabStop}"
+                              Theme="{StaticResource Strata.SpinnerRepeatButton}">
+                  <Path Width="6" Height="3" Stretch="Uniform"
+                        Data="{StaticResource Strata.Icon.ChevronUp}"
+                        Stroke="{Binding $parent[RepeatButton].Foreground}" StrokeThickness="1.25" />
+                </RepeatButton>
+                <RepeatButton Name="PART_DecreaseButton"
+                              IsTabStop="{TemplateBinding IsTabStop}"
+                              Theme="{StaticResource Strata.SpinnerRepeatButton}">
+                  <Path Width="6" Height="3" Stretch="Uniform"
+                        Data="{StaticResource Strata.Icon.ChevronDown}"
+                        Stroke="{Binding $parent[RepeatButton].Foreground}" StrokeThickness="1.25" />
+                </RepeatButton>
+              </UniformGrid>
+              <ContentPresenter Name="PART_ContentPresenter"
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </DockPanel>
+          </Border>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:left /template/ UniformGrid#PART_SpinnerPanel">
+      <Setter Property="DockPanel.Dock" Value="Left" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:focus-within">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Focus}" />
+      </Style>
+    </Style>
+    <Style Selector="^:error">
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Danger}" />
+      <Style Selector="^ /template/ Border#PART_Border">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Error}" />
+      </Style>
+    </Style>
+  </ControlTheme>
+
+  <!-- NumericUpDown: the inner TextBox is made transparent so the spinner's border carries all states. -->
+  <ControlTheme x:Key="{x:Type NumericUpDown}" TargetType="NumericUpDown">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+    <Setter Property="Padding" Value="{DynamicResource Strata.InputPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DataValidationErrors>
+          <ButtonSpinner Name="PART_Spinner"
+                         MinWidth="0"
+                         Padding="0"
+                         HorizontalContentAlignment="Stretch"
+                         VerticalContentAlignment="Stretch"
+                         IsTabStop="False"
+                         AllowSpin="{TemplateBinding AllowSpin}"
+                         Background="{TemplateBinding Background}"
+                         BorderBrush="{TemplateBinding BorderBrush}"
+                         BorderThickness="{TemplateBinding BorderThickness}"
+                         ButtonSpinnerLocation="{TemplateBinding ButtonSpinnerLocation}"
+                         CornerRadius="{TemplateBinding CornerRadius}"
+                         ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}">
+            <TextBox Name="PART_TextBox"
+                     MinHeight="0"
+                     Padding="{TemplateBinding Padding}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                     AcceptsReturn="False"
+                     IsReadOnly="{TemplateBinding IsReadOnly}"
+                     PlaceholderText="{TemplateBinding PlaceholderText}"
+                     PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
+                     Text="{TemplateBinding Text}"
+                     TextAlignment="{TemplateBinding TextAlignment}"
+                     TextWrapping="NoWrap"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                     InnerLeftContent="{Binding InnerLeftContent, RelativeSource={RelativeSource TemplatedParent}}"
+                     InnerRightContent="{Binding InnerRightContent, RelativeSource={RelativeSource TemplatedParent}}">
+              <TextBox.Styles>
+                <Style Selector="TextBox#PART_TextBox, TextBox#PART_TextBox:pointerover, TextBox#PART_TextBox:focus-within">
+                  <Setter Property="Background" Value="Transparent" />
+                </Style>
+                <Style Selector="TextBox#PART_TextBox /template/ Border#PART_Border">
+                  <Setter Property="BoxShadow" Value="none" />
+                </Style>
+              </TextBox.Styles>
+            </TextBox>
+          </ButtonSpinner>
+        </DataValidationErrors>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+
+  <!--
+    AutoCompleteBox: a Strata TextBox (same hover, focus and error states) whose suggestions drop
+    down in the same dark list as ComboBox, using the Strata list rows.
+  -->
+  <ControlTheme x:Key="{x:Type AutoCompleteBox}" TargetType="AutoCompleteBox">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+    <Setter Property="Padding" Value="{DynamicResource Strata.InputPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="MaxDropDownHeight" Value="240" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Name="PART_LayoutRoot">
+          <TextBox Name="PART_TextBox"
+                   Width="{TemplateBinding Width}"
+                   MinHeight="{TemplateBinding MinHeight}"
+                   Margin="0"
+                   Padding="{TemplateBinding Padding}"
+                   Background="{TemplateBinding Background}"
+                   BorderBrush="{TemplateBinding BorderBrush}"
+                   BorderThickness="{TemplateBinding BorderThickness}"
+                   CornerRadius="{TemplateBinding CornerRadius}"
+                   Foreground="{TemplateBinding Foreground}"
+                   PlaceholderText="{TemplateBinding PlaceholderText}"
+                   PlaceholderForeground="{TemplateBinding PlaceholderForeground}"
+                   CaretIndex="{TemplateBinding CaretIndex, Mode=TwoWay}"
+                   ClearSelectionOnLostFocus="{TemplateBinding ClearSelectionOnLostFocus}"
+                   MaxLength="{TemplateBinding MaxLength}"
+                   InnerLeftContent="{TemplateBinding InnerLeftContent}"
+                   InnerRightContent="{TemplateBinding InnerRightContent}"
+                   DataValidationErrors.Errors="{TemplateBinding (DataValidationErrors.Errors)}" />
+          <Popup Name="PART_Popup"
+                 WindowManagerAddShadowHint="False"
+                 MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                 IsLightDismissEnabled="True"
+                 PlacementTarget="{TemplateBinding}"
+                 Placement="BottomEdgeAlignedLeft">
+            <Border Name="PART_SuggestionsContainer"
+                    Background="{DynamicResource Strata.Brush.Background}"
+                    BorderBrush="{DynamicResource Strata.Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource Strata.CornerRadius.Small}"
+                    BoxShadow="0 4 12 0 #66000000">
+              <ListBox Name="PART_SelectingItemsControl"
+                       FontFamily="{TemplateBinding FontFamily}"
+                       FontSize="{TemplateBinding FontSize}"
+                       Background="Transparent"
+                       BorderThickness="0"
+                       ItemTemplate="{TemplateBinding ItemTemplate}"
+                       ScrollViewer.IsScrollChainingEnabled="False" />
+            </Border>
+          </Popup>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

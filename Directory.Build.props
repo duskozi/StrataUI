@@ -1,0 +1,41 @@
+<Project>
+  <!--
+    Shared settings for every project in the repo.
+    Avalonia versions:
+      - AvaloniaVersion        : the floor that published theme packages compile against
+                                 (consumers on any Avalonia 12.x can use them).
+      - AvaloniaAppVersion     : what the gallery and tests run on (latest stable).
+      - AvaloniaDataGridAppVersion : the same for Avalonia.Controls.DataGrid, which ships on its
+                                 own schedule (latest stable 12.1.x).
+  -->
+  <PropertyGroup>
+    <AvaloniaVersion>12.0.0</AvaloniaVersion>
+    <AvaloniaAppVersion>12.2.0</AvaloniaAppVersion>
+    <AvaloniaDataGridAppVersion>12.1.2</AvaloniaDataGridAppVersion>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- NuGet metadata shared by all packages. Per-theme values live in each .csproj. -->
+  <PropertyGroup>
+    <Authors>Duško</Authors>
+    <Copyright>Copyright © 2026 Duško</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageTags>avalonia;avaloniaui;theme;themes;ui;xaml;design-tokens</PackageTags>
+    <PackageProjectUrl>https://github.com/duskozi/StrataUI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/duskozi/StrataUI</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

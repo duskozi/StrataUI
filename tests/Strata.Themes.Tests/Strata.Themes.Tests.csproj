@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" VersionOverride="$(AvaloniaAppVersion)" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" VersionOverride="$(AvaloniaAppVersion)" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" VersionOverride="$(AvaloniaDataGridAppVersion)" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Strata.Themes.Core\Strata.Themes.Core.csproj" />
+    <ProjectReference Include="..\..\src\Strata.Themes\Strata.Themes.csproj" />
+    <ProjectReference Include="..\..\src\Strata.Themes.ColorPicker\Strata.Themes.ColorPicker.csproj" />
+    <ProjectReference Include="..\..\src\Strata.Themes.DataGrid\Strata.Themes.DataGrid.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.ProgressPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Progress" />
+      <TextBlock Classes="muted" Text="A 4px bar. Indeterminate progress scrolls diagonal stripes." />
+    </StackPanel>
+    <Expander Header="PROGRESS BAR" IsExpanded="True">
+      <StackPanel Spacing="16" Width="480" HorizontalAlignment="Left">
+        <StackPanel Spacing="4"><TextBlock Classes="caption" Text="25%" /><ProgressBar Value="25" /></StackPanel>
+        <StackPanel Spacing="4"><TextBlock Classes="caption" Text="70%" /><ProgressBar Value="70" /></StackPanel>
+        <StackPanel Spacing="4"><TextBlock Classes="caption" Text="INDETERMINATE" /><ProgressBar IsIndeterminate="True" /></StackPanel>
+        <StackPanel Spacing="4"><TextBlock Classes="caption" Text="WITH TEXT" /><ProgressBar Value="64" ShowProgressText="True" /></StackPanel>
+        <StackPanel Spacing="4"><TextBlock Classes="caption" Text="SUCCESS / DANGER" />
+          <ProgressBar Value="100" Classes="success" />
+          <ProgressBar Value="40" Classes="danger" Margin="0,8,0,0" />
+        </StackPanel>
+      </StackPanel>
+    </Expander>
+  </StackPanel>
+</UserControl>

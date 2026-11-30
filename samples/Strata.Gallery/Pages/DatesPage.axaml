@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.DatesPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Dates &amp; times" />
+      <TextBlock Classes="muted" Text="Selected days fill orange, today has an orange outline. Pickers open dark popups." />
+    </StackPanel>
+    <Expander Header="CALENDAR" IsExpanded="True">
+      <WrapPanel ItemSpacing="16" LineSpacing="12">
+        <Calendar x:Name="MonthCalendar" />
+        <Calendar DisplayMode="Year" />
+        <Calendar DisplayMode="Decade" />
+      </WrapPanel>
+    </Expander>
+    <Expander Header="PICKERS" IsExpanded="True">
+      <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" MaxWidth="560" HorizontalAlignment="Left">
+        <Grid.Styles>
+          <Style Selector="Grid > TextBlock"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+          <Style Selector="Grid > :is(TemplatedControl)"><Setter Property="Margin" Value="0,3" /></Style>
+        </Grid.Styles>
+        <TextBlock Grid.Row="0" Text="CalendarDatePicker" />
+        <CalendarDatePicker Grid.Row="0" Grid.Column="1" x:Name="CalendarPicker" Width="180" />
+        <TextBlock Grid.Row="1" Text="Placeholder" />
+        <CalendarDatePicker Grid.Row="1" Grid.Column="1" Width="180" PlaceholderText="Pick a date" />
+        <TextBlock Grid.Row="2" Text="DatePicker" />
+        <DatePicker Grid.Row="2" Grid.Column="1" x:Name="DatePick" />
+        <TextBlock Grid.Row="3" Text="No date" />
+        <DatePicker Grid.Row="3" Grid.Column="1" SelectedDate="{x:Null}" />
+        <TextBlock Grid.Row="4" Text="TimePicker" />
+        <TimePicker Grid.Row="4" Grid.Column="1" x:Name="TimePick" ClockIdentifier="24HourClock" />
+        <TextBlock Grid.Row="5" Text="12-hour, seconds" />
+        <TimePicker Grid.Row="5" Grid.Column="1" x:Name="TimePick12" ClockIdentifier="12HourClock" UseSeconds="True" />
+      </Grid>
+    </Expander>
+  </StackPanel>
+</UserControl>

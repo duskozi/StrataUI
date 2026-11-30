@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.ContainersPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Panels &amp; tabs" />
+      <TextBlock Classes="muted" Text="Expander is the panel: darker header, orange chevron, lighter body." />
+    </StackPanel>
+    <StackPanel Spacing="2" MaxWidth="560" HorizontalAlignment="Left" Width="560">
+      <Expander Header="EXPANDED PANEL" IsExpanded="True">
+        <TextBlock TextWrapping="Wrap" Text="Panel body content sits on the lighter surface. Panels stack with a 2px gap to form an inspector." />
+      </Expander>
+      <Expander Header="COLLAPSED PANEL" />
+      <Expander Header="ANOTHER PANEL" />
+    </StackPanel>
+    <TabControl MaxWidth="560" HorizontalAlignment="Left" Width="560">
+      <TabItem Header="Properties">
+        <TextBlock Text="The selected tab has white text and an orange underline." TextWrapping="Wrap" />
+      </TabItem>
+      <TabItem Header="Scripts">
+        <TextBlock Text="Scripts tab" />
+      </TabItem>
+      <TabItem Header="History">
+        <TextBlock Text="History tab" />
+      </TabItem>
+      <TabItem Header="Disabled" IsEnabled="False" />
+    </TabControl>
+    <Border Classes="infobox" MaxWidth="560" HorizontalAlignment="Left">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="subtitle" Text="Info box" />
+        <TextBlock TextWrapping="Wrap" Text="Border.infobox is an inset note area for hints and empty states. Border.panel, Border.header and Border.divider are also available." />
+      </StackPanel>
+    </Border>
+    <StackPanel Spacing="6" MaxWidth="560" HorizontalAlignment="Left" Width="560">
+      <TextBlock Classes="caption" Text="SEPARATOR" />
+      <Separator />
+    </StackPanel>
+    <StackPanel Spacing="6" MaxWidth="560" HorizontalAlignment="Left" Width="560">
+      <TextBlock Classes="caption" Text="GRID SPLITTER" />
+      <TextBlock Classes="muted" Text="Drag the dark gaps to resize. Hover lightens them, dragging turns them orange." TextWrapping="Wrap" />
+      <Grid Height="200" ColumnDefinitions="140,Auto,*" RowDefinitions="*,Auto,70">
+        <Border Grid.RowSpan="3" Classes="panel" Padding="8">
+          <TextBlock Classes="muted" Text="Hierarchy" />
+        </Border>
+        <GridSplitter Grid.Column="1" Grid.RowSpan="3" ResizeDirection="Columns" />
+        <Border Grid.Column="2" Background="{DynamicResource Strata.Brush.SurfaceSunken}" Padding="8">
+          <TextBlock Classes="muted" Text="Viewport" />
+        </Border>
+        <GridSplitter Grid.Column="2" Grid.Row="1" ResizeDirection="Rows" />
+        <Border Grid.Column="2" Grid.Row="2" Classes="panel" Padding="8">
+          <TextBlock Classes="muted" Text="Console" />
+        </Border>
+      </Grid>
+    </StackPanel>
+    <StackPanel Spacing="6" MaxWidth="560" HorizontalAlignment="Left" Width="560">
+      <TextBlock Classes="caption" Text="SPLIT VIEW" />
+      <ToggleButton x:Name="PaneToggle" Classes="small" Content="Toggle pane" IsChecked="True" HorizontalAlignment="Left" />
+      <SplitView Height="160" DisplayMode="CompactInline" OpenPaneLength="180"
+                 IsPaneOpen="{Binding #PaneToggle.IsChecked}">
+        <SplitView.Pane>
+          <StackPanel Margin="8" Spacing="4">
+            <TextBlock Classes="caption" Text="ASSETS" />
+            <TextBlock Text="Materials" />
+            <TextBlock Text="Textures" />
+            <TextBlock Text="Scripts" />
+          </StackPanel>
+        </SplitView.Pane>
+        <Border Background="{DynamicResource Strata.Brush.SurfaceSunken}" Padding="8">
+          <TextBlock Classes="muted" Text="Content. The pane collapses to a 28px strip when closed." TextWrapping="Wrap" />
+        </Border>
+      </SplitView>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

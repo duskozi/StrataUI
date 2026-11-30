@@ -1,0 +1,56 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Window-level defaults and a few opt-in classes for building Strata layouts. -->
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.FontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Body}" />
+  </Style>
+
+  <!-- Text roles -->
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Title}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+  </Style>
+  <Style Selector="TextBlock.subtitle">
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Subtitle}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+  </Style>
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="{DynamicResource Strata.FontSize.Caption}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundMuted}" />
+  </Style>
+  <Style Selector="TextBlock.mono">
+    <Setter Property="FontFamily" Value="{DynamicResource Strata.InputFontFamily}" />
+  </Style>
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Danger}" />
+  </Style>
+
+  <!-- Border.panel: the panel body surface. Border.infobox: an inset note box. -->
+  <Style Selector="Border.panel">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.Surface}" />
+  </Style>
+  <Style Selector="Border.header">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.PanelHeaderHeight}" />
+    <Setter Property="Padding" Value="10,0" />
+  </Style>
+  <Style Selector="Border.infobox">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource Strata.CornerRadius.Small}" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+  <Style Selector="Border.divider">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+  </Style>
+</Styles>

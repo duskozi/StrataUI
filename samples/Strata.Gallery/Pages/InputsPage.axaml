@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.InputsPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Text &amp; numbers" />
+      <TextBlock Classes="muted" Text="Monospaced inputs. Hover for the halo; focus sinks the field and draws an orange ring." />
+    </StackPanel>
+    <Expander Header="TEXT BOX" IsExpanded="True">
+      <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" MaxWidth="560" HorizontalAlignment="Left">
+        <Grid.Styles>
+          <Style Selector="Grid > TextBlock"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+          <Style Selector="Grid > TextBox"><Setter Property="Margin" Value="0,3" /></Style>
+        </Grid.Styles>
+        <TextBlock Grid.Row="0" Text="Placeholder" />
+        <TextBox Grid.Row="0" Grid.Column="1" PlaceholderText="Search assets" />
+        <TextBlock Grid.Row="1" Text="Filled" />
+        <TextBox Grid.Row="1" Grid.Column="1" Text="character_rig_v3.glb" Classes="clearButton" />
+        <TextBlock Grid.Row="2" Text="Password" />
+        <TextBox Grid.Row="2" Grid.Column="1" Text="hunter2" PasswordChar="•" />
+        <TextBlock Grid.Row="3" Text="Read-only" />
+        <TextBox Grid.Row="3" Grid.Column="1" Text="5f3a9c1e" IsReadOnly="True" />
+        <TextBlock Grid.Row="4" Text="Error" />
+        <TextBox Grid.Row="4" Grid.Column="1" x:Name="ErrorBox" Text="-1" />
+        <TextBlock Grid.Row="5" Text="Disabled" />
+        <TextBox Grid.Row="5" Grid.Column="1" Text="Not editable" IsEnabled="False" />
+        <TextBlock Grid.Row="6" Text="Multi-line" VerticalAlignment="Top" Margin="0,6,0,0" />
+        <TextBox Grid.Row="6" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" Height="72"
+                 Text="Multi-line text wraps and scrolls.&#10;Second line." />
+      </Grid>
+    </Expander>
+    <Expander Header="NUMERIC" IsExpanded="True">
+      <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto" MaxWidth="560" HorizontalAlignment="Left">
+        <Grid.Styles>
+          <Style Selector="Grid > TextBlock"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+          <Style Selector="Grid > NumericUpDown"><Setter Property="Margin" Value="0,3" /><Setter Property="Width" Value="160" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+        </Grid.Styles>
+        <TextBlock Grid.Row="0" Text="Integer" />
+        <NumericUpDown Grid.Row="0" Grid.Column="1" Value="42" Minimum="0" Maximum="100" />
+        <TextBlock Grid.Row="1" Text="Decimal" />
+        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="0.75" Increment="0.05" FormatString="0.00" />
+        <TextBlock Grid.Row="2" Text="No spinner" />
+        <NumericUpDown Grid.Row="2" Grid.Column="1" Value="1024" ShowButtonSpinner="False" />
+      </Grid>
+    </Expander>
+    <Expander Header="AUTO-COMPLETE" IsExpanded="True">
+      <StackPanel Spacing="6" MaxWidth="560" HorizontalAlignment="Left">
+        <TextBlock Classes="muted" Text="Type a component name (try &quot;r&quot;). Suggestions use the dark dropdown list." />
+        <AutoCompleteBox x:Name="ComponentSearch" Width="260" HorizontalAlignment="Left"
+                         PlaceholderText="Search components…" FilterMode="StartsWithOrdinal" MinimumPrefixLength="1" />
+      </StackPanel>
+    </Expander>
+  </StackPanel>
+</UserControl>

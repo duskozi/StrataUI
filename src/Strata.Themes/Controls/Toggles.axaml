@@ -1,0 +1,214 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="using:Avalonia.Controls.Converters"
+                    x:ClassModifier="internal">
+  <!-- CheckBox: a 14px square, no border. Checked fills light grey with a dark tick. -->
+  <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceSunken}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="Padding" Value="6,0,0,0" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="Auto,*" Background="Transparent">
+          <Border Name="PART_Box"
+                  Width="14" Height="14"
+                  VerticalAlignment="Center"
+                  Background="{TemplateBinding Background}"
+                  CornerRadius="1">
+            <Panel>
+              <Path Name="PART_Check"
+                    Width="10" Height="8"
+                    Stretch="Uniform"
+                    Data="{StaticResource Strata.Icon.Check}"
+                    Stroke="{DynamicResource Strata.Brush.Background}"
+                    StrokeThickness="2"
+                    StrokeLineCap="Square"
+                    IsVisible="False" />
+              <Rectangle Name="PART_Indeterminate"
+                         Width="8" Height="2"
+                         Fill="{DynamicResource Strata.Brush.Foreground}"
+                         IsVisible="False" />
+            </Panel>
+          </Border>
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Grid.Column="1"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"
+                            RecognizesAccessKey="True" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      <Style Selector="^ /template/ Border#PART_Box">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Box">
+      <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+    </Style>
+    <Style Selector="^:checked">
+      <Style Selector="^ /template/ Border#PART_Box">
+        <Setter Property="Background" Value="{DynamicResource Strata.Brush.Foreground}" />
+      </Style>
+      <Style Selector="^ /template/ Path#PART_Check">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </Style>
+    <Style Selector="^:indeterminate /template/ Rectangle#PART_Indeterminate">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+  <!-- RadioButton: a 16px dark disc; selected adds a white ring and a white centre dot. -->
+  <ControlTheme x:Key="{x:Type RadioButton}" TargetType="RadioButton">
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="Padding" Value="6,0,0,0" />
+    <Setter Property="MinHeight" Value="{DynamicResource Strata.ControlHeight}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="Auto,*" Background="Transparent">
+          <Panel Width="16" Height="16" VerticalAlignment="Center">
+            <Ellipse Name="PART_Disc"
+                     Fill="{TemplateBinding Background}"
+                     StrokeThickness="1" />
+            <Ellipse Name="PART_Dot"
+                     Width="10" Height="10"
+                     Fill="{DynamicResource Strata.Brush.ForegroundStrong}"
+                     IsVisible="False" />
+          </Panel>
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Grid.Column="1"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"
+                            RecognizesAccessKey="True" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+    </Style>
+    <Style Selector="^:checked">
+      <Style Selector="^ /template/ Ellipse#PART_Disc">
+        <Setter Property="Stroke" Value="{DynamicResource Strata.Brush.ForegroundStrong}" />
+      </Style>
+      <Style Selector="^ /template/ Ellipse#PART_Dot">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </Style>
+    <Style Selector="^:focus-visible /template/ Ellipse#PART_Disc">
+      <Setter Property="Stroke" Value="{DynamicResource Strata.Brush.Accent}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+
+  <!--
+    ToggleSwitch: a 30×16 pill with a 12px knob. Off is a dim grey knob on the left;
+    on slides it right and turns it green.
+  -->
+  <ControlTheme x:Key="{x:Type ToggleSwitch}" TargetType="ToggleSwitch">
+    <Setter Property="Foreground" Value="{DynamicResource Strata.Brush.Foreground}" />
+    <Setter Property="Background" Value="{DynamicResource Strata.Brush.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.SurfaceRaised}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="KnobTransitions">
+      <Transitions>
+        <DoubleTransition Property="Canvas.Left" Duration="0:0:0.1" />
+      </Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="Auto,Auto,*" Background="Transparent" MinHeight="{DynamicResource Strata.ControlHeight}">
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Grid.Column="0"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            RecognizesAccessKey="True" />
+          <Panel Grid.Column="1" Width="30" Height="16" VerticalAlignment="Center"
+                 TemplatedControl.IsTemplateFocusTarget="True">
+            <Border Name="PART_Track"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8" />
+            <Canvas Name="PART_SwitchKnob" Width="14" Height="16" HorizontalAlignment="Left">
+              <Panel Name="PART_MovingKnobs" Width="16" Height="16">
+                <Ellipse Name="PART_Knob"
+                         Width="12" Height="12"
+                         Fill="{DynamicResource Strata.Brush.BorderStrong}" />
+              </Panel>
+            </Canvas>
+          </Panel>
+          <Panel Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center">
+            <ContentPresenter Name="PART_OffContentPresenter"
+                              Content="{TemplateBinding OffContent}"
+                              ContentTemplate="{TemplateBinding OffContentTemplate}"
+                              Foreground="{DynamicResource Strata.Brush.ForegroundMuted}" />
+            <ContentPresenter Name="PART_OnContentPresenter"
+                              Content="{TemplateBinding OnContent}"
+                              ContentTemplate="{TemplateBinding OnContentTemplate}" />
+          </Panel>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter:empty">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Strata.Brush.Background}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Strata.Brush.Background}" />
+      <Style Selector="^ /template/ Border#PART_Track">
+        <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+      </Style>
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Track">
+      <Setter Property="BoxShadow" Value="{DynamicResource Strata.Shadow.Hover}" />
+    </Style>
+    <Style Selector="^:checked">
+      <Style Selector="^ /template/ Ellipse#PART_Knob">
+        <Setter Property="Fill" Value="{DynamicResource Strata.Brush.Success}" />
+      </Style>
+      <Style Selector="^ /template/ ContentPresenter#PART_OffContentPresenter">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+    </Style>
+    <Style Selector="^:unchecked /template/ ContentPresenter#PART_OnContentPresenter">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="{DynamicResource Strata.DisabledOpacity}" />
+      <Setter Property="Cursor" Value="Arrow" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

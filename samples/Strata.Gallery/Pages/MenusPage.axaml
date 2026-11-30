@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.MenusPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Menus &amp; tooltips" />
+      <TextBlock Classes="muted" Text="Open the menu bar or right-click the button. A static copy of a menu is shown below for reference." />
+    </StackPanel>
+    <Menu>
+      <MenuItem Header="_File">
+        <MenuItem Header="New scene" InputGesture="Ctrl+N" />
+        <MenuItem Header="Open…" InputGesture="Ctrl+O" />
+        <MenuItem Header="Recent">
+          <MenuItem Header="forest.scene" />
+          <MenuItem Header="dungeon.scene" />
+        </MenuItem>
+        <Separator />
+        <MenuItem Header="Save" InputGesture="Ctrl+S" />
+        <MenuItem Header="Export (disabled)" IsEnabled="False" />
+      </MenuItem>
+      <MenuItem Header="_Edit">
+        <MenuItem Header="Undo" InputGesture="Ctrl+Z" />
+        <MenuItem Header="Redo" InputGesture="Ctrl+Y" />
+      </MenuItem>
+      <MenuItem Header="_View">
+        <MenuItem Header="Show grid" ToggleType="CheckBox" IsChecked="True" />
+        <MenuItem Header="Show gizmos" ToggleType="CheckBox" />
+      </MenuItem>
+    </Menu>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button Content="Right-click me">
+        <Button.ContextMenu>
+          <ContextMenu>
+            <MenuItem Header="Duplicate" InputGesture="Ctrl+D" />
+            <MenuItem Header="Rename" InputGesture="F2" />
+            <MenuItem Header="Delete" InputGesture="Delete" />
+          </ContextMenu>
+        </Button.ContextMenu>
+      </Button>
+      <Button Content="Hover for a tooltip" ToolTip.Tip="Tooltips use the darkest surface and white text." />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="24">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="caption" Text="MENU (STATIC PREVIEW)" />
+        <Border Background="{DynamicResource Strata.Brush.Background}" BorderBrush="{DynamicResource Strata.Brush.Border}" BorderThickness="1" HorizontalAlignment="Left">
+          <StackPanel Grid.IsSharedSizeScope="True">
+            <MenuItem Header="New entity" InputGesture="Ctrl+E" />
+            <MenuItem Header="Duplicate" InputGesture="Ctrl+D" />
+            <MenuItem Header="Add component">
+              <MenuItem Header="Render" />
+            </MenuItem>
+            <MenuItem Header="Show in viewport" ToggleType="CheckBox" IsChecked="True" />
+            <MenuItem Header="Delete (disabled)" IsEnabled="False" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Spacing="6">
+        <TextBlock Classes="caption" Text="TOOLTIP (STATIC PREVIEW)" />
+        <ToolTip Content="Tooltips use the darkest surface and white text." HorizontalAlignment="Left" />
+      </StackPanel>
+    </StackPanel>
+    <Expander Header="COMMAND BAR" IsExpanded="True">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="muted" Text="Labels under icons, beside them, or hidden. Narrow bars move commands into the overflow menu." />
+        <CommandBar>
+          <CommandBar.Content>
+            <TextBlock Classes="subtitle" Text="Scene" Margin="6,0" />
+          </CommandBar.Content>
+          <CommandBar.PrimaryCommands>
+            <CommandBarButton Label="Play"><CommandBarButton.Icon><PathIcon Data="M3,2 L13,8 L3,14 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+            <CommandBarButton Label="Pause"><CommandBarButton.Icon><PathIcon Data="M4,2 L7,2 L7,14 L4,14 Z M9,2 L12,2 L12,14 L9,14 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+            <CommandBarSeparator />
+            <CommandBarToggleButton Label="Snap" IsChecked="True"><CommandBarToggleButton.Icon><PathIcon Data="M2,2 L7,2 L7,7 L2,7 Z M9,2 L14,2 L14,7 L9,7 Z M2,9 L7,9 L7,14 L2,14 Z M9,9 L14,9 L14,14 L9,14 Z" Width="14" Height="14" /></CommandBarToggleButton.Icon></CommandBarToggleButton>
+            <CommandBarButton Label="Save"><CommandBarButton.Icon><PathIcon Data="M2,2 L12,2 L14,4 L14,14 L2,14 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+          </CommandBar.PrimaryCommands>
+          <CommandBar.SecondaryCommands>
+            <CommandBarButton Label="Undo"><CommandBarButton.Icon><PathIcon Data="M6,2 L1,7 L6,12 L6,9 C10,9 13,10 15,14 C14,9 11,5 6,5 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+            <CommandBarSeparator />
+            <CommandBarButton Label="Export…"><CommandBarButton.Icon><PathIcon Data="M2,2 L12,2 L14,4 L14,14 L2,14 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+          </CommandBar.SecondaryCommands>
+        </CommandBar>
+        <CommandBar DefaultLabelPosition="Right">
+          <CommandBar.PrimaryCommands>
+            <CommandBarButton Label="Play"><CommandBarButton.Icon><PathIcon Data="M3,2 L13,8 L3,14 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+            <CommandBarToggleButton Label="Snap" IsChecked="True"><CommandBarToggleButton.Icon><PathIcon Data="M2,2 L7,2 L7,7 L2,7 Z M9,2 L14,2 L14,7 L9,7 Z M2,9 L7,9 L7,14 L2,14 Z M9,9 L14,9 L14,14 L9,14 Z" Width="14" Height="14" /></CommandBarToggleButton.Icon></CommandBarToggleButton>
+            <CommandBarButton Label="Save" IsEnabled="False"><CommandBarButton.Icon><PathIcon Data="M2,2 L12,2 L14,4 L14,14 L2,14 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+          </CommandBar.PrimaryCommands>
+        </CommandBar>
+        <CommandBar DefaultLabelPosition="Collapsed" HorizontalAlignment="Left">
+          <CommandBar.PrimaryCommands>
+            <CommandBarButton Label="Play"><CommandBarButton.Icon><PathIcon Data="M3,2 L13,8 L3,14 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+            <CommandBarButton Label="Pause"><CommandBarButton.Icon><PathIcon Data="M4,2 L7,2 L7,14 L4,14 Z M9,2 L12,2 L12,14 L9,14 Z" Width="14" Height="14" /></CommandBarButton.Icon></CommandBarButton>
+            <CommandBarToggleButton Label="Snap" IsChecked="True"><CommandBarToggleButton.Icon><PathIcon Data="M2,2 L7,2 L7,7 L2,7 Z M9,2 L14,2 L14,7 L9,7 Z M2,9 L7,9 L7,14 L2,14 Z M9,9 L14,9 L14,14 L9,14 Z" Width="14" Height="14" /></CommandBarToggleButton.Icon></CommandBarToggleButton>
+          </CommandBar.PrimaryCommands>
+        </CommandBar>
+      </StackPanel>
+    </Expander>
+    <Expander Header="PIPS PAGER" IsExpanded="True">
+      <StackPanel Orientation="Horizontal" Spacing="32">
+        <PipsPager NumberOfPages="8" SelectedPageIndex="2" IsPreviousButtonVisible="True" IsNextButtonVisible="True" />
+        <PipsPager NumberOfPages="5" SelectedPageIndex="0" IsPreviousButtonVisible="True" IsNextButtonVisible="True" />
+        <PipsPager NumberOfPages="4" SelectedPageIndex="1" Orientation="Vertical" IsPreviousButtonVisible="True" IsNextButtonVisible="True" />
+      </StackPanel>
+    </Expander>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Strata.Gallery.Pages.SelectionPage">
+  <StackPanel Spacing="20">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="title" Text="Selection" />
+      <TextBlock Classes="muted" Text="Drop-downs and sliders." />
+    </StackPanel>
+    <Expander Header="COMBO BOX" IsExpanded="True">
+      <StackPanel Spacing="8" Width="280" HorizontalAlignment="Left">
+        <ComboBox PlaceholderText="Choose a blend mode" HorizontalAlignment="Stretch">
+          <ComboBoxItem Content="Normal" />
+          <ComboBoxItem Content="Additive" />
+          <ComboBoxItem Content="Multiply" />
+          <ComboBoxItem Content="Screen" />
+        </ComboBox>
+        <ComboBox SelectedIndex="2" HorizontalAlignment="Stretch">
+          <ComboBoxItem Content="Linear" />
+          <ComboBoxItem Content="sRGB" />
+          <ComboBoxItem Content="ACES filmic" />
+          <ComboBoxItem Content="Neutral" />
+        </ComboBox>
+        <ComboBox SelectedIndex="0" IsEnabled="False" HorizontalAlignment="Stretch">
+          <ComboBoxItem Content="Disabled" />
+        </ComboBox>
+      </StackPanel>
+    </Expander>
+    <Expander Header="SLIDER" IsExpanded="True">
+      <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="*,72" MaxWidth="480" HorizontalAlignment="Left" Width="480">
+          <Slider x:Name="S1" Minimum="0" Maximum="100" Value="35" />
+          <NumericUpDown Grid.Column="1" Minimum="0" Maximum="100" ShowButtonSpinner="False" FormatString="0"
+                         Value="{Binding #S1.Value}" />
+        </Grid>
+        <Slider Minimum="0" Maximum="1" Value="0.6" Width="480" HorizontalAlignment="Left" IsEnabled="False" />
+        <StackPanel Orientation="Horizontal" Spacing="24" Height="140">
+          <Slider Orientation="Vertical" Value="70" />
+          <Slider Orientation="Vertical" Value="40" />
+          <Slider Orientation="Vertical" Value="85" />
+        </StackPanel>
+      </StackPanel>
+    </Expander>
+  </StackPanel>
+</UserControl>

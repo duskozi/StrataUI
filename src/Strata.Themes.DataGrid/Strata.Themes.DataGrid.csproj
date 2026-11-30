@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Strata.Themes.DataGrid</RootNamespace>
+    <PackageId>StrataUI.Themes.DataGrid</PackageId>
+    <Title>Strata theme – DataGrid styles</Title>
+    <Description>Optional add-on for the Strata theme: styles for Avalonia.Controls.DataGrid (cells, headers, rows and row groups).</Description>
+    <PackageTags>$(PackageTags);dark;editor;compact;datagrid</PackageTags>
+    <!-- Versions with the Strata theme it styles. -->
+    <VersionPrefix>0.1.0</VersionPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" />
+    <ProjectReference Include="..\Strata.Themes\Strata.Themes.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Strata.Themes.ColorPicker</RootNamespace>
+    <PackageId>StrataUI.Themes.ColorPicker</PackageId>
+    <Title>Strata theme – ColorPicker styles</Title>
+    <Description>Optional add-on for the Strata theme: styles for Avalonia.Controls.ColorPicker (ColorView, ColorPicker and its primitives).</Description>
+    <PackageTags>$(PackageTags);dark;editor;compact;colorpicker</PackageTags>
+    <!-- Versions with the Strata theme it styles. -->
+    <VersionPrefix>0.1.0</VersionPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" />
+    <ProjectReference Include="..\Strata.Themes\Strata.Themes.csproj" />
+  </ItemGroup>
+</Project>
