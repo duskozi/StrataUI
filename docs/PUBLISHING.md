@@ -10,7 +10,7 @@ Releases use nuget.org trusted publishing, so no API key is stored anywhere.
 ## Release
 
 1. Set `VersionPrefix` in `Directory.Build.props` and each `src/*/*.csproj`.
-2. `git tag v0.1.1 && git push origin v0.1.1`
+2. `git tag v0.1.2 && git push origin v0.1.2`
 3. The `release` workflow builds, tests, packs and pushes all packages. nuget.org lists them after validation (5-15 minutes).
 
 A published version can't be replaced, only unlisted; fixes need a new version.

@@ -1,6 +1,6 @@
 name: release
 
-# Push a tag such as v0.1.1 to build, test and publish every package to nuget.org.
+# Push a tag such as v0.1.2 to build, test and publish every package to nuget.org.
 # Uses nuget.org trusted publishing: no API key is stored. Needs a trusted publishing policy for
 # this repo and release.yml on nuget.org, and a repository secret NUGET_USER with the nuget.org
 # username (see docs/PUBLISHING.md).

@@ -32,7 +32,7 @@
     <PackageProjectUrl>https://github.com/duskozi/StrataUI</PackageProjectUrl>
     <RepositoryUrl>https://github.com/duskozi/StrataUI</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <VersionPrefix>0.1.1</VersionPrefix>
+    <VersionPrefix>0.1.2</VersionPrefix>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <Deterministic>true</Deterministic>
