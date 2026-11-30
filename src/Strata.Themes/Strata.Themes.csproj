@@ -6,7 +6,7 @@
     <Description>A compact, dark, tool-oriented theme for Avalonia, suited to editors and dense developer UIs.</Description>
     <PackageTags>$(PackageTags);dark;editor;compact</PackageTags>
     <!-- Each theme versions independently. -->
-    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionPrefix>0.1.1</VersionPrefix>
   </PropertyGroup>
 
   <ItemGroup>
