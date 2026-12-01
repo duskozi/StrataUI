@@ -4,6 +4,8 @@ name: release
 # Uses nuget.org trusted publishing: no API key is stored. Needs a trusted publishing policy for
 # this repo and release.yml on nuget.org, and a repository secret NUGET_USER with the nuget.org
 # username (see docs/PUBLISHING.md).
+# It also builds the gallery app for Windows, macOS and Linux and attaches it to a GitHub release
+# named after the version (v0.1.2 and so on).
 on:
   push:
     tags: ['v*']
@@ -11,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # create the GitHub release
   id-token: write   # lets NuGet/login exchange a GitHub token for a short-lived nuget.org key
 
 jobs:
@@ -40,6 +42,29 @@ jobs:
           --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
           --source https://api.nuget.org/v3/index.json
           --skip-duplicate
+      - name: Read the version
+        id: version
+        run: echo "version=$(dotnet msbuild src/Strata.Themes/Strata.Themes.csproj -getProperty:Version)" >> "$GITHUB_OUTPUT"
+      - name: Build the gallery app
+        run: |
+          for rid in win-x64 linux-x64 osx-arm64 osx-x64; do
+            dotnet publish samples/Strata.Gallery -c Release -r $rid --self-contained \
+              -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none \
+              -o out/$rid
+            (cd out/$rid && zip -q "$GITHUB_WORKSPACE/StrataGallery-$rid.zip" Strata.Gallery*)
+          done
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" StrataGallery-*.zip --clobber
+          else
+            gh release create "$tag" StrataGallery-*.zip --target "$GITHUB_SHA" \
+              --title "StrataUI $VERSION" --generate-notes
+          fi
       - uses: actions/upload-artifact@v5
         # Handy for grabbing the packages, but not worth failing the run over (e.g. storage quota).
         continue-on-error: true

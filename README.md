@@ -8,7 +8,9 @@ of it. It has slate-teal surfaces, a single orange accent, 24px controls and mon
 
 ![Strata inspector](docs/screenshots/inspector.png)
 
-There are screenshots of every control in [docs/screenshots](docs/screenshots).
+There are screenshots of every control in [docs/screenshots](docs/screenshots). If you'd rather click
+around yourself, grab the gallery app for Windows, macOS or Linux from the
+[latest release](https://github.com/duskozi/StrataUI/releases/latest). It's a single file, no install needed.
 
 ## Getting started
 
