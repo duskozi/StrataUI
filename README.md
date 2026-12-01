@@ -35,6 +35,10 @@ Swap `<FluentTheme />` for Strata in your `App.axaml`:
 
 Then add `.WithInterFont()` to your `AppBuilder` in `Program.cs`. That's it.
 
+Strata needs Avalonia 12. If `dotnet add package` fails with a "package downgrade" error (NU1605), your
+project is still on Avalonia 11, which older project templates create. Update the templates with
+`dotnet new install Avalonia.Templates`, or bump the Avalonia packages in your project to 12.x.
+
 Strata is dark only for now. Anything it doesn't style itself, such as window chrome, falls back to a
 recolored Fluent theme, so you don't need to add Fluent yourself.
 
